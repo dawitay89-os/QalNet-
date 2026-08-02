@@ -39,7 +39,7 @@
         "redlock": "^5.0.0-beta.2",
         "reflect-metadata": "^0.2.1",
         "rxjs": "^7.8.1",
-        "uuid": "^9.0.1"
+        "uuid": "^14.0.1"
     },
     "devDependencies": {
         "@nestjs/cli": "^10.3.2",
