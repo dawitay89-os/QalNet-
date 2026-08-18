@@ -8,6 +8,7 @@ import { useAuth } from './context/AuthContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import AuthModal from './components/modals/AuthModal';
+import AvailableEqubs from './components/public/AvailableEqubs';
 import { homePathForStoredUser } from './lib/roleHome';
 
 export default function Home() {
@@ -75,6 +76,9 @@ export default function Home() {
             </button>
           </div>
         </section>
+
+        {/* Available Equbs — daily / weekly / monthly */}
+        <AvailableEqubs lang={lang} onJoinClick={() => setShowAuthModal(true)} />
 
         {/* Features Section - translucent so the image glows through */}
         <section className="py-16 px-4">

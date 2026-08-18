@@ -96,6 +96,7 @@ const ADMIN_NAV_GROUPS: NavGroup[] = [
       { label: 'Transactions', href: '/admin/transactions', icon: icon('M3 17l6-6 4 4 7-7m0 0v5m0-5h-5') },
       { label: 'Wallets', href: '/admin/wallets', icon: icon('M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 2v12m6-6h4') },
       { label: 'Equbs', href: '/admin/equbs', icon: icon('M4 21v-9m5 9v-7m5 7V4m5 17V10') },
+      { label: 'Equb Formats', href: '/admin/equb-formats', icon: icon('M7 4h10a2 2 0 0 1 2 2v4H5V6a2 2 0 0 1 2-2ZM5 10h14v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-8Zm4 4h6') },
     ],
   },
   {

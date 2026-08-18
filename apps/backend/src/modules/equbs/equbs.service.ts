@@ -20,6 +20,14 @@ export class EqubsService {
         return this.repo.findAll(limit, offset);
     }
 
+    /**
+     * Public discovery for the landing page — open/active Equbs with at
+     * least one slot free. Served without authentication.
+     */
+    async findAvailable(limit?: number, offset?: number) {
+        return this.repo.findAvailable(limit, offset);
+    }
+
     async findById(id: string, userId?: string) {
         const equb = await this.repo.findById(id, userId);
         if (!equb) throw new NotFoundException('Equb not found');
@@ -50,8 +58,8 @@ export class EqubsService {
         if (!Number.isFinite(totalRounds) || totalRounds <= 0) {
             throw new BadRequestException('total_rounds must be a positive integer');
         }
-        if (!Number.isFinite(cycleDays) || cycleDays < 3) {
-            throw new BadRequestException('cycle_days must be at least 3');
+        if (!Number.isFinite(cycleDays) || cycleDays < 1) {
+            throw new BadRequestException('cycle_days must be at least 1');
         }
 
         return {
@@ -143,8 +151,8 @@ export class EqubsService {
         if (!Number.isFinite(totalRounds) || totalRounds <= 0) {
             throw new BadRequestException('total_rounds must be a positive integer');
         }
-        if (!Number.isFinite(cycleDays) || cycleDays < 3) {
-            throw new BadRequestException('cycle_days must be at least 3');
+        if (!Number.isFinite(cycleDays) || cycleDays < 1) {
+            throw new BadRequestException('cycle_days must be at least 1');
         }
 
         return {

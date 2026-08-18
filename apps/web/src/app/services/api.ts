@@ -37,6 +37,7 @@ import type {
   FlagCrbRequest,
   EqubGroup,
   EqubCreationRequest,
+  EqubFormat,
   Wallet,
   WalletTransaction,
   Proposal,
@@ -997,6 +998,59 @@ export const adminAPI = {
     }),
 
   /**
+   * GET /api/v1/admin/equb-formats
+   * Lists the curated Equb format catalogue (including inactive). Admin only.
+   */
+  listFormats: () => request<EqubFormat[]>('/admin/equb-formats', { method: 'GET' }),
+
+  /**
+   * POST /api/v1/admin/equb-formats
+   * Creates a curated public Equb format. Admin only.
+   */
+  createFormat: (data: {
+    name: string;
+    description?: string;
+    cadence: 'daily' | 'weekly' | 'monthly';
+    contribution_amount: number;
+    total_rounds: number;
+    is_active?: boolean;
+    sort_order?: number;
+  }) =>
+    request<EqubFormat>('/admin/equb-formats', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+
+  /**
+   * PATCH /api/v1/admin/equb-formats/:id
+   * Updates a curated format (full replace). Admin only.
+   */
+  updateFormat: (
+    id: string,
+    data: {
+      name: string;
+      description?: string;
+      cadence: 'daily' | 'weekly' | 'monthly';
+      contribution_amount: number;
+      total_rounds: number;
+      is_active?: boolean;
+      sort_order?: number;
+    },
+  ) =>
+    request<EqubFormat>(`/admin/equb-formats/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(data),
+    }),
+
+  /**
+   * DELETE /api/v1/admin/equb-formats/:id
+   * Removes a format from the catalogue. Existing circles keep running.
+   * Admin only.
+   */
+  deleteFormat: (id: string) =>
+    request<{ success: boolean }>(`/admin/equb-formats/${id}`, { method: 'DELETE' }),
+
+  /**
    * GET /api/v1/admin/system-logs
    * Lists security/audit log entries (paged, filterable). Admin only.
    */
@@ -1017,6 +1071,32 @@ export const adminAPI = {
 export const equbAPI = {
   getAll: (params?: { page?: number; limit?: number }) =>
     request<EqubGroup[]>('/equbs', { method: 'GET', params }),
+
+  /**
+   * GET /api/v1/public/equbs
+   * Public (unauthenticated) discovery of Equbs that still have open slots
+   * (status open/active with capacity). Used by the landing page.
+   */
+  getPublic: (params?: { page?: number; limit?: number }) =>
+    request<EqubGroup[]>('/public/equbs', { method: 'GET', params }),
+
+  /**
+   * GET /api/v1/public/equb-formats
+   * Public (unauthenticated) catalogue of curated Equb formats with live
+   * seat/payout stats. Used by the landing page.
+   */
+  listFormats: () => request<EqubFormat[]>('/public/equb-formats', { method: 'GET' }),
+
+  /**
+   * POST /api/v1/equb-formats/:id/join
+   * Joins a curated format — places the member into a shared circle
+   * (reusing one with open seats or spawning a new one). Auth required.
+   * Returns the circle id to navigate to.
+   */
+  joinFormat: (formatId: string) =>
+    request<{ equbId: string; alreadyMember?: boolean }>(`/equb-formats/${formatId}/join`, {
+      method: 'POST',
+    }),
 
   getById: (id: string) => request<EqubGroup>(`/equbs/${id}`, { method: 'GET' }),
 

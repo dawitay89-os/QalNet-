@@ -236,6 +236,15 @@ body {
   text-shadow: 0 0 10px rgba(206, 17, 38, 0.5), 0 0 20px rgba(206, 17, 38, 0.2);
 }
 
+/* Hide scrollbars on horizontally swipeable strips (keep scrollability) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Custom Scrollbar for Code/Logs windows */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;

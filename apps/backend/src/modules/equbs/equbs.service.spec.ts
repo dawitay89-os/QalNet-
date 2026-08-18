@@ -68,10 +68,20 @@ describe('EqubsService payload validation', () => {
         ).toThrow(BadRequestException);
     });
 
-    it('rejects cycle_days below 3', () => {
+    it('rejects cycle_days below 1', () => {
         expect(() =>
-            service.validateCreatePayload({ name: 'X', contribution_amount: 100, total_rounds: 10, cycle_days: 2 }),
+            service.validateCreatePayload({ name: 'X', contribution_amount: 100, total_rounds: 10, cycle_days: 0 }),
         ).toThrow(BadRequestException);
+    });
+
+    it('accepts a 1-day (daily) cycle', () => {
+        const input = service.validateCreatePayload({
+            name: 'Daily Equb',
+            contribution_amount: 100,
+            total_rounds: 30,
+            cycle_days: 1,
+        });
+        expect(input.cycle_days).toBe(1);
     });
 
     it('rounds total_rounds down to an integer', () => {

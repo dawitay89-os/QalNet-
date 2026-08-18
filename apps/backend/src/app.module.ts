@@ -15,6 +15,7 @@ import { PayoutsModule } from './modules/payouts/payouts.module';
 import { SocialModule } from './modules/social/social.module';
 import { UsersModule } from './modules/users/users.module';
 import { EqubsModule } from './modules/equbs/equbs.module';
+import { EqubFormatsModule } from './modules/equb-formats/equb-formats.module';
 import { WalletModule } from './modules/wallet/wallet.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { ReconciliationModule } from './modules/reconciliation/reconciliation.module';
@@ -40,6 +41,7 @@ import { ReconciliationModule } from './modules/reconciliation/reconciliation.mo
         SocialModule,
         UsersModule,
         EqubsModule,
+        EqubFormatsModule,
         WalletModule,
         NotificationsModule,
         ReconciliationModule,

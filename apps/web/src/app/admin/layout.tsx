@@ -25,6 +25,7 @@ const PAGE_META: Record<string, { title: string; subtitle: string }> = {
   '/admin/transactions': { title: 'Transactions', subtitle: 'Full ledger of member and platform transactions' },
   '/admin/wallets': { title: 'Wallets', subtitle: 'Live wallet balances across all members' },
   '/admin/equbs': { title: 'Equbs', subtitle: 'Registry of all Equb groups on the platform' },
+  '/admin/equb-formats': { title: 'Equb Formats', subtitle: 'Curated public savings formats members can join' },
   '/admin/reports': { title: 'Reports', subtitle: 'Exportable reports and downloadable summaries' },
   '/admin/analytics': { title: 'Analytics', subtitle: 'Trends, growth and platform insights' },
   '/admin/system-logs': { title: 'System Logs', subtitle: 'Security and audit trail of platform events' },

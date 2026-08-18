@@ -13,6 +13,7 @@ export default function JoinEqubPage() {
   const { isAuthenticated } = useAuth();
   const [lang, setLang] = useState<Language>(defaultLanguage);
   const [equbs, setEqubs] = useState<EqubGroup[]>([]);
+  const [filter, setFilter] = useState<'all' | 'daily' | 'weekly' | 'monthly'>('all');
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -21,6 +22,23 @@ export default function JoinEqubPage() {
         .catch(console.error);
     }
   }, [isAuthenticated]);
+
+  const cycleType = (d: number) => (d <= 3 ? 'daily' : d <= 13 ? 'weekly' : 'monthly') as 'daily' | 'weekly' | 'monthly';
+  const cycleLabel = (d: number) =>
+    lang === 'am'
+      ? cycleType(d) === 'daily' ? 'ዕለታዊ' : cycleType(d) === 'weekly' ? 'ሳምንታዊ' : 'ወርሃዊ'
+      : lang === 'om'
+        ? cycleType(d) === 'daily' ? 'Guyyuu' : cycleType(d) === 'weekly' ? 'Torban' : 'Ji\x27a'
+        : cycleType(d) === 'daily' ? 'Daily' : cycleType(d) === 'weekly' ? 'Weekly' : 'Monthly';
+
+  const filtered = filter === 'all' ? equbs : equbs.filter((e) => cycleType(e.cycle_days) === filter);
+
+  const filters: { key: 'all' | 'daily' | 'weekly' | 'monthly'; label: string }[] = [
+    { key: 'all', label: lang === 'en' ? 'All' : lang === 'am' ? 'ሁሉም' : 'Hunda' },
+    { key: 'daily', label: lang === 'en' ? 'Daily' : lang === 'am' ? 'ዕለታዊ' : 'Guyyuu' },
+    { key: 'weekly', label: lang === 'en' ? 'Weekly' : lang === 'am' ? 'ሳምንታዊ' : 'Torban' },
+    { key: 'monthly', label: lang === 'en' ? 'Monthly' : lang === 'am' ? 'ወርሃዊ' : 'Ji\x27a' },
+  ];
 
   const handleJoin = async (equbId: string) => {
     try {
@@ -62,45 +80,51 @@ export default function JoinEqubPage() {
             {lang === 'en' ? 'Browse available Equb groups and join one that fits your needs' : 'Equb ቡድን ይመልከቱ'}
           </p>
 
-          {/* Filter Options */}
+          {/* Cycle Filter Options */}
           <div className="bg-white rounded-xl shadow-md p-6 mb-8">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <input type="text" placeholder={lang === 'en' ? 'Search Equbs...' : 'ፈልግ...'} className="border border-gray-300 rounded-lg px-4 py-2 w-full" />
-              <select className="border border-gray-300 rounded-lg px-4 py-2">
-                <option>{lang === 'en' ? 'All Sizes' : 'ሁሉ'}</option>
-                <option>5-10 members</option>
-                <option>10-20 members</option>
-                <option>20+ members</option>
-              </select>
-              <select className="border border-gray-300 rounded-lg px-4 py-2">
-                <option>{lang === 'en' ? 'All Categories' : 'ሁሉ'}</option>
-                <option>Savings</option>
-                <option>Business</option>
-                <option>Education</option>
-              </select>
-              <button className="bg-[#314fa0] text-white font-bold px-6 py-2 rounded-lg hover:bg-[#2a4183]">
-                {lang === 'en' ? 'Search' : 'ፈልግ'}
-              </button>
+            <div className="flex flex-wrap gap-2">
+              {filters.map((f) => (
+                <button
+                  key={f.key}
+                  onClick={() => setFilter(f.key)}
+                  className={`px-5 py-2 rounded-full font-bold transition-all ${
+                    filter === f.key
+                      ? 'bg-[#314fa0] text-white'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
             </div>
           </div>
 
           {/* Equb Listings */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {equbs.length > 0 ? equbs.map((equb, idx) => (
+            {filtered.length > 0 ? filtered.map((equb, idx) => (
               <div key={idx} className="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-all border-t-4 border-[#314fa0]">
-                <h3 className="text-lg font-bold text-gray-900 mb-3">{equb.name || 'Unnamed Equb'}</h3>
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <h3 className="text-lg font-bold text-gray-900">{equb.name || 'Unnamed Equb'}</h3>
+                  <span className="shrink-0 px-2 py-1 bg-[#d4af37]/20 text-[#8a6d1d] text-[10px] font-black uppercase rounded-full">
+                    {cycleLabel(equb.cycle_days)}
+                  </span>
+                </div>
                 <div className="space-y-2 text-sm mb-4">
                   <div className="flex justify-between">
                     <span className="text-gray-600">{lang === 'en' ? 'Members' : 'አባሎች'}</span>
                     <span className="font-bold">{equb.member_count ?? 0}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">{lang === 'en' ? 'Monthly Contribution' : 'ወር መዋጮ'}</span>
+                    <span className="text-gray-600">{lang === 'en' ? 'Contribution' : 'መዋጮ'}</span>
                     <span className="font-bold text-[#314fa0]">ETB {equb.contribution_amount}</span>
                   </div>
                   <div className="flex justify-between">
+                    <span className="text-gray-600">{lang === 'en' ? 'Cycle' : 'ዑደት'}</span>
+                    <span className="font-bold">{cycleLabel(equb.cycle_days)} · {equb.cycle_days} {lang === 'en' ? 'days' : 'ቀናት'}</span>
+                  </div>
+                  <div className="flex justify-between">
                     <span className="text-gray-600">{lang === 'en' ? 'Duration' : 'ጊዜ'}</span>
-                    <span className="font-bold">{equb.cycle_days * equb.total_rounds} days</span>
+                    <span className="font-bold">{equb.cycle_days * equb.total_rounds} {lang === 'en' ? 'days' : 'ቀናት'}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">{lang === 'en' ? 'Open Slots' : 'ክፍት ቦታ'}</span>

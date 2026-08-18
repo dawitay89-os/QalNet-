@@ -1,13 +1,14 @@
 import { Module } from '@nestjs/common';
 import { EqubsController } from './equbs.controller';
 import { EqubAdminController } from './equb-admin.controller';
+import { PublicEqubsController } from './public-equbs.controller';
 import { EqubsService } from './equbs.service';
 import { EqubsRepository } from './equbs.repository';
 import { NotificationsModule } from '../notifications/notifications.module';
 
 @Module({
     imports: [NotificationsModule],
-    controllers: [EqubsController, EqubAdminController],
+    controllers: [EqubsController, EqubAdminController, PublicEqubsController],
     providers: [EqubsService, EqubsRepository],
     exports: [EqubsService],
 })

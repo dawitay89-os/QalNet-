@@ -90,6 +90,8 @@ export interface EqubGroup {
     member_count: number;
     /** remaining capacity = total_rounds - member_count (approved members only) */
     open_slots: number;
+    /** When present, this circle was spawned from a curated Equb format. */
+    format_id?: string | null;
     /** true when the requesting user is the host (present on GET /mine only) */
     is_host?: boolean;
     /**
@@ -98,6 +100,41 @@ export interface EqubGroup {
      * member requested to join but has not been approved by an admin yet.
      */
     membership_status?: MembershipStatus;
+}
+
+// ── Equb formats (curated public catalogue) ───────────────────────────────
+
+/** Matches the Postgres `equb_formats.cadence` values. */
+export type FormatCadence = 'daily' | 'weekly' | 'monthly';
+
+/**
+ * A curated public Equb format — My Ekub style. The platform prepares
+ * concrete "money & time" options (e.g. "Daily 300 for 103 days") and
+ * members join them. Joining places the member into a shared circle
+ * (an EqubGroup with `format_id` set) that follows the format's terms.
+ *
+ * Live aggregate stats (`active_circles`, `open_seats`, `members`) are
+ * computed across every circle the format has spawned.
+ */
+export interface EqubFormat {
+    id: string;
+    name: string;
+    description: string | null;
+    cadence: FormatCadence;
+    contribution_amount: number;
+    total_rounds: number;
+    /** payout when a member wins = contribution_amount × total_rounds */
+    payout_amount: number;
+    is_active: boolean;
+    sort_order: number;
+    created_at: string;
+    updated_at: string;
+    /** circles currently open/active for this format */
+    active_circles: number | null;
+    /** remaining seats across those circles */
+    open_seats: number | null;
+    /** approved members across all circles of this format */
+    members: number | null;
 }
 
 // ── Equb creation requests (member asks the admin) ─────────────────────────

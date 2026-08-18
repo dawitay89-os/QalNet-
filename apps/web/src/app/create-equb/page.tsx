@@ -41,7 +41,7 @@ export default function CreateEqubPage() {
     const cycleDays = Number(form.cycle_days);
     if (!contribution || contribution <= 0) return setError('Enter a valid contribution amount');
     if (!totalRounds || totalRounds <= 0) return setError('Enter a valid number of rounds');
-    if (!cycleDays || cycleDays < 3) return setError('Cycle must be at least 3 days');
+    if (!cycleDays || cycleDays < 1) return setError('Cycle must be at least 1 day');
 
     const payload = {
       name,
@@ -190,10 +190,31 @@ export default function CreateEqubPage() {
                     </label>
                     <input
                       type="number"
+                      min={1}
                       value={form.cycle_days}
                       onChange={(e) => set('cycle_days', e.target.value)}
                       className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:border-[#314fa0]"
                     />
+                    <div className="mt-2 grid grid-cols-3 gap-2">
+                      {[
+                        { days: 1, label: lang === 'en' ? 'Daily' : lang === 'am' ? 'ዕለታዊ' : 'Guyyuu' },
+                        { days: 7, label: lang === 'en' ? 'Weekly' : lang === 'am' ? 'ሳምንታዊ' : 'Torban' },
+                        { days: 30, label: lang === 'en' ? 'Monthly' : lang === 'am' ? 'ወርሃዊ' : 'Ji\x27a' },
+                      ].map((preset) => (
+                        <button
+                          key={preset.days}
+                          type="button"
+                          onClick={() => set('cycle_days', String(preset.days))}
+                          className={`px-2 py-1.5 text-xs font-bold rounded-lg border-2 transition-all ${
+                            form.cycle_days === String(preset.days)
+                              ? 'bg-[#314fa0] text-white border-[#314fa0]'
+                              : 'bg-white text-gray-700 border-gray-300 hover:border-[#314fa0]'
+                          }`}
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 

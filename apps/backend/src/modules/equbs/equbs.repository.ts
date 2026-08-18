@@ -90,6 +90,41 @@ export class EqubsRepository {
         `;
     }
 
+    /**
+     * Public discovery — Equbs that are still accepting members
+     * (status open/active with at least one open slot). No RLS context is
+     * required: equb_groups and memberships are not RLS-protected, so this
+     * can be served to unauthenticated visitors.
+     */
+    async findAvailable(limit = 100, offset = 0): Promise<any[]> {
+        const sql = getPool();
+        const safeLimit = clampPaging(limit, 1, 200);
+        const safeOffset = clampPaging(offset, 0, Number.MAX_SAFE_INTEGER);
+        return sql`
+            SELECT
+                e.id, e.host_id, e.name, e.description, e.telegram_group_id,
+                e.total_amount, e.contribution_amount, e.cycle_days,
+                e.total_rounds, e.current_round, e.status, e.social_fund_balance,
+                e.created_at, e.updated_at,
+                u.first_name AS host_first_name,
+                u.last_name  AS host_last_name,
+                u.phone      AS host_phone,
+                counts.member_count,
+                GREATEST(e.total_rounds - counts.member_count, 0) AS open_slots
+            FROM equb_groups e
+            JOIN users u ON u.id = e.host_id
+            LEFT JOIN LATERAL (
+                SELECT COUNT(*)::int AS member_count
+                FROM memberships m
+                WHERE m.equb_id = e.id AND m.status = 'approved'
+            ) counts ON TRUE
+            WHERE e.status IN ('open', 'active')
+              AND e.total_rounds - COALESCE(counts.member_count, 0) > 0
+            ORDER BY e.created_at DESC
+            LIMIT ${safeLimit} OFFSET ${safeOffset}
+        `;
+    }
+
     async findById(id: string, userId?: string): Promise<any | null> {
         const sql = getPool();
         const rows = await sql`
