@@ -67,13 +67,20 @@ export default function ChoiceFlow({
       {/* Show Choice Modal during 'choice' stage */}
       <AnimatePresence mode="wait">
         {stage === 'choice' && (
-          <RegisterChoiceModal
-            isOpen={true}
-            onClose={onClose}
-            onSignUp={handleSelectSignUp}
-            onSignIn={handleSelectSignIn}
-            lang={lang}
-          />
+          <motion.div
+            key="choice"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <RegisterChoiceModal
+              isOpen={true}
+              onClose={onClose}
+              onSignUp={handleSelectSignUp}
+              onSignIn={handleSelectSignIn}
+              lang={lang}
+            />
+          </motion.div>
         )}
 
         {/* Show SignUp Form during 'signup' stage */}

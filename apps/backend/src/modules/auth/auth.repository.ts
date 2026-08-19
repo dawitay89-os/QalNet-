@@ -587,16 +587,23 @@ export class AuthRepository {
     async findUserByFaydaHash(faydaIdHash: string): Promise<UserRecord | null> {
         const sql = getPool();
 
-        const rows = await sql<UserRecord[]>`
-      SELECT
-        id, phone, email, first_name, last_name, fayda_id, telegram_handle,
-        password_hash, role, is_active, created_at,
-        failed_login_attempts, lockout_stage, locked_until
-      FROM users
-      WHERE fayda_id_hash = ${faydaIdHash}
-      LIMIT 1
-    `;
-
-        return rows[0] ?? null;
+        try {
+            const rows = await sql<{ exists: boolean }[]>`
+          SELECT EXISTS(
+            SELECT 1 FROM users WHERE fayda_id_hash = ${faydaIdHash}
+          ) as exists
+        `;
+            return rows[0]?.exists ? rows[0] as any : null;
+        } catch (err: any) {
+            // If the column doesn't exist (migration 009 not applied), we can
+            // still allow the signup — the register endpoint enforces uniqueness
+            // on phone/email, and fayda_id_hash is a duplicate-detection aid.
+            const msg = err?.message ?? String(err);
+            if (msg.includes('does not exist') || err?.code === '42P01' || err?.code === '42703') {
+                this.logger.warn(`findUserByFaydaHash skipped (column/table missing): ${msg}`);
+                return null;
+            }
+            throw err;
+        }
     }
 }

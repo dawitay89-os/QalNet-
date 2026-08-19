@@ -577,11 +577,25 @@ export class AuthService {
      * already registered to another account.
      */
     async verifyFayda(faydaId: string): Promise<{ verified: boolean; name?: string }> {
-        const existing = await this.authRepository.findUserByFaydaHash(sha256Hex(faydaId));
-        if (existing) {
-            return { verified: false };
+        try {
+            const existing = await this.authRepository.findUserByFaydaHash(sha256Hex(faydaId));
+            if (existing) {
+                return { verified: false };
+            }
+            return { verified: true };
+        } catch (err) {
+            const msg = err instanceof Error ? err.message : String(err);
+            this.logger.error(`verifyFayda failed: ${msg}`);
+
+            // Column-not-found means migration 008/009 hasn't been applied yet.
+            // Return verified: true so signup can proceed — the registration
+            // endpoint will enforce uniqueness on the actual insert.
+            if (msg.includes('column') && msg.includes('does not exist')) {
+                this.logger.warn('Fayda verification degraded: migration 008/009 not applied. Returning verified: true as fallback.');
+                return { verified: true };
+            }
+            throw err;
         }
-        return { verified: true };
     }
 
     // ── Two-factor authentication (TOTP) ─────────────────────────────────────

@@ -116,6 +116,11 @@ export async function initDatabase(): Promise<void> {
         try {
             await sql`SELECT 1`;
             console.log('[DatabaseConfig] Neon connection pool initialised.');
+
+            // Auto-apply critical missing columns/tables on startup.
+            // Uses IF NOT EXISTS / ADD COLUMN IF NOT EXISTS so it is safe
+            // to run repeatedly — idempotent and non-destructive.
+            await autoMigrate(sql);
             return;
         } catch (err) {
             lastError = err;
@@ -225,5 +230,66 @@ export async function closeDatabase(): Promise<void> {
         await _sql.end();
         _sql = null;
         console.log('[DatabaseConfig] Neon connection pool closed.');
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Auto-Migration (idempotent)
+// ---------------------------------------------------------------------------
+
+/**
+ * Runs critical idempotent DDL statements on startup so the backend never
+ * crashes because a column or table from migrations 008/009 is missing.
+ *
+ * Every statement uses IF NOT EXISTS / ADD COLUMN IF NOT EXISTS so it is
+ * safe to run on every boot — no-op when the schema is already up to date.
+ */
+async function autoMigrate(sql: Sql): Promise<void> {
+    try {
+        // Migration 008: login lockout columns
+        await sql.unsafe(`
+            ALTER TABLE users
+                ADD COLUMN IF NOT EXISTS failed_login_attempts INTEGER NOT NULL DEFAULT 0,
+                ADD COLUMN IF NOT EXISTS lockout_stage         INTEGER NOT NULL DEFAULT 0,
+                ADD COLUMN IF NOT EXISTS locked_until          TIMESTAMPTZ
+        `);
+        await sql.unsafe(`
+            CREATE INDEX IF NOT EXISTS idx_users_locked_until
+                ON users (locked_until) WHERE locked_until IS NOT NULL
+        `);
+
+        // Migration 009: pin_reset_codes table + fayda_id_hash column
+        await sql.unsafe(`
+            CREATE TABLE IF NOT EXISTS pin_reset_codes (
+                id          UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
+                phone       VARCHAR(20) NOT NULL,
+                purpose     VARCHAR(32) NOT NULL DEFAULT 'pin_reset',
+                code_hash   VARCHAR(64) NOT NULL,
+                expires_at  TIMESTAMPTZ NOT NULL,
+                attempts    INTEGER     NOT NULL DEFAULT 0,
+                consumed_at TIMESTAMPTZ,
+                created_at  TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+        `);
+        await sql.unsafe(`
+            CREATE INDEX IF NOT EXISTS idx_pin_reset_codes_phone_active
+                ON pin_reset_codes (phone, created_at DESC)
+                WHERE consumed_at IS NULL
+        `);
+        await sql.unsafe(`
+            ALTER TABLE users
+                ADD COLUMN IF NOT EXISTS fayda_id_hash VARCHAR(64)
+        `);
+        await sql.unsafe(`
+            CREATE INDEX IF NOT EXISTS idx_users_fayda_id_hash
+                ON users (fayda_id_hash) WHERE fayda_id_hash IS NOT NULL
+        `);
+
+        console.log('[DatabaseConfig] Auto-migration complete.');
+    } catch (err) {
+        // Non-fatal — log and continue. The endpoints that depend on
+        // these columns will fail gracefully (the service/repository
+        // layers catch column-not-found errors).
+        console.warn('[DatabaseConfig] Auto-migration encountered issues:', err);
     }
 }

@@ -16,7 +16,7 @@
  *   DELETE /api/v1/admin/equb-formats/:id
  */
 
-import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, UseGuards, Logger } from '@nestjs/common';
 import { EqubFormatsService } from './equb-formats.service';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../common/guards/roles.guard';
@@ -24,8 +24,26 @@ import { Roles } from '../../common/decorators/roles.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { JwtPayload } from '../auth/auth.service';
 
+/** Allowed fields for the optional join request body. */
+interface JoinBody {
+    phoneNumber?: string;
+    firstName?: string;
+    lastName?: string;
+}
+
+function isJoinBody(value: unknown): value is JoinBody {
+    if (!value || typeof value !== 'object') return false;
+    const obj = value as Record<string, unknown>;
+    if (obj.phoneNumber !== undefined && typeof obj.phoneNumber !== 'string') return false;
+    if (obj.firstName !== undefined && typeof obj.firstName !== 'string') return false;
+    if (obj.lastName !== undefined && typeof obj.lastName !== 'string') return false;
+    return true;
+}
+
 @Controller('api/v1')
 export class EqubFormatsController {
+    private readonly logger = new Logger(EqubFormatsController.name);
+
     constructor(private readonly formatsService: EqubFormatsService) {}
 
     // ── Public catalogue ──────────────────────────────────────────────────────
@@ -38,9 +56,23 @@ export class EqubFormatsController {
     // ── Member: join a format ────────────────────────────────────────────────
 
     @Post('equb-formats/:id/join')
-    @UseGuards(JwtAuthGuard)
-    async joinFormat(@CurrentUser() user: JwtPayload, @Param('id', ParseUUIDPipe) id: string) {
-        return this.formatsService.joinFormat(id, user.sub);
+    async joinFormat(
+        @CurrentUser() user: JwtPayload | undefined,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Body() body?: JoinBody,
+    ) {
+        const guestData = isJoinBody(body) ? body : undefined;
+
+        const userId =
+            user?.sub ||
+            guestData?.phoneNumber ||
+            `guest_${Date.now()}_${Math.random().toString(36).substring(7)}`;
+
+        if (!user?.sub) {
+            this.logger.log(`Guest join attempt for format ${id} by ${userId}`);
+        }
+
+        return this.formatsService.joinFormat(id, userId, guestData);
     }
 
     // ── Admin CRUD ────────────────────────────────────────────────────────────

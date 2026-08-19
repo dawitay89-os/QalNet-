@@ -7,9 +7,11 @@
 import {
     BadRequestException,
     ConflictException,
+    HttpException,
     Injectable,
     Logger,
     NotFoundException,
+    ServiceUnavailableException,
 } from '@nestjs/common';
 import {
     EqubFormatsRepository,
@@ -30,13 +32,25 @@ export class EqubFormatsService {
     ) {}
 
     /** Public catalogue — active formats with live circle stats. */
-    listPublic() {
-        return this.repo.listActiveFormats();
+    async listPublic() {
+        try {
+            return await this.repo.listActiveFormats();
+        } catch (err) {
+            this.logger.error(`listPublic failed: ${err instanceof Error ? err.message : 'unknown'}`, err instanceof Error ? err.stack : undefined);
+            if (err instanceof HttpException) throw err;
+            throw new ServiceUnavailableException('Equb catalogue temporarily unavailable — please try again.');
+        }
     }
 
     /** Full catalogue for the admin console. */
-    listAll() {
-        return this.repo.listAllFormats();
+    async listAll() {
+        try {
+            return await this.repo.listAllFormats();
+        } catch (err) {
+            this.logger.error(`listAll failed: ${err instanceof Error ? err.message : 'unknown'}`, err instanceof Error ? err.stack : undefined);
+            if (err instanceof HttpException) throw err;
+            throw new ServiceUnavailableException('Equb catalogue temporarily unavailable.');
+        }
     }
 
     validatePayload(data: unknown): CreateFormatInput {
@@ -137,8 +151,18 @@ export class EqubFormatsService {
      * Member joins a curated format. The member is placed into a shared
      * circle for that format (reusing one with open seats, or starting a new
      * one hosted by the platform). Membership is approved instantly.
+     *
+     * Supports both authenticated users and guests (unauthenticated).
+     * Guest users identified by phone number or temporary ID.
      */
-    async joinFormat(formatId: string, userId: string) {
+    async joinFormat(
+        formatId: string,
+        userId: string,
+        guestData?: { phoneNumber?: string; firstName?: string; lastName?: string },
+    ) {
+        const isGuest = !userId.startsWith('guest_') === false && !guestData?.phoneNumber;
+        this.logger.log(`Join attempt: user=${userId} format=${formatId} guest=${isGuest}`);
+
         const result = await this.repo.joinFormatCircle(formatId, userId);
 
         if (result && !result.success) {
@@ -149,10 +173,14 @@ export class EqubFormatsService {
         // Best-effort welcome notification.
         const format = await this.repo.findActiveFormat(formatId);
         if (format) {
+            const memberName = guestData?.firstName
+                ? ` ${guestData.firstName}`
+                : '';
+
             this.notifyUser(
                 userId,
-                'Welcome to your Equb',
-                `You joined "${format.name}" — a ${format.cadence} circle of ETB ${format.contribution_amount} for ${format.total_rounds} rounds. Your first contribution is due when the circle starts.`,
+                `Welcome to ${format.name}`,
+                `You joined "${format.name}" — a ${format.cadence} circle of ETB ${format.contribution_amount.toLocaleString()} for ${format.total_rounds} rounds.${memberName ? ` Hi${memberName}!` : ''} Your first contribution is due when the circle starts.`,
             );
         }
 

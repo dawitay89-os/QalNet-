@@ -13,10 +13,11 @@ interface HeaderProps {
   lang: Language;
   onLanguageChange: (lang: Language) => void;
   onSignUpClick?: () => void;
+  onSignInClick?: () => void;
   isAuthenticated?: boolean;
 }
 
-export default function Header({ lang, onLanguageChange, onSignUpClick, isAuthenticated = false }: HeaderProps) {
+export default function Header({ lang, onLanguageChange, onSignUpClick, onSignInClick, isAuthenticated = false }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -127,13 +128,13 @@ export default function Header({ lang, onLanguageChange, onSignUpClick, isAuthen
               ))}
             </select>
 
-            {/* Sign Up Button */}
+            {/* Auth Buttons */}
             {!authenticated && (
               <button
                 onClick={onSignUpClick}
-                className="hidden sm:inline-block px-6 py-2 bg-gradient-to-r from-[#d4af37] via-[#ecc860] to-[#d4af37] text-[#314fa0] font-black rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all text-sm"
+                className="px-4 sm:px-6 py-2 bg-gradient-to-r from-[#d4af37] via-[#ecc860] to-[#d4af37] text-[#314fa0] font-black rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all text-xs sm:text-sm whitespace-nowrap"
               >
-                ✍️ Sign Up
+                {lang === 'en' ? 'Sign Up' : lang === 'am' ? 'ምዝገባ' : lang === 'om' ? 'Galmaa\'i' : 'ምዝገባ'}
               </button>
             )}
 
@@ -180,15 +181,14 @@ export default function Header({ lang, onLanguageChange, onSignUpClick, isAuthen
               </Link>
             ))}
             {!authenticated && (
-              <button
-                onClick={() => {
-                  onSignUpClick?.();
-                  setMobileMenuOpen(false);
-                }}
-                className="w-full px-4 py-3 bg-white text-[#314fa0] font-bold rounded-lg"
-              >
-                ✍️ Sign Up
-              </button>
+              <div className="pt-2 border-t border-white/20">
+                <button
+                  onClick={() => { onSignUpClick?.(); setMobileMenuOpen(false); }}
+                  className="w-full px-4 py-3 bg-gradient-to-r from-[#d4af37] via-[#ecc860] to-[#d4af37] text-[#314fa0] font-black rounded-lg text-center"
+                >
+                  {lang === 'en' ? 'Sign Up' : lang === 'am' ? 'ምዝገባ' : lang === 'om' ? 'Galmaa\'i' : 'ምዝገባ'}
+                </button>
+              </div>
             )}
           </div>
         )}

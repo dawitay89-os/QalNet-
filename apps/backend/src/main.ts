@@ -44,6 +44,7 @@ import { json } from 'express';
 import { AppModule } from './app.module';
 import { VaultConfig } from './config/vault.config';
 import { initDatabase, closeDatabase } from './config/database.config';
+import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 
 async function bootstrap() {
     // ── 1. Secrets ────────────────────────────────────────────────────────────
@@ -56,6 +57,9 @@ async function bootstrap() {
     const app = await NestFactory.create(AppModule, {
         logger: ['log', 'error', 'warn', 'debug'],
     });
+
+    // Global exception filter — converts all errors to structured JSON
+    app.useGlobalFilters(new AllExceptionsFilter());
 
     // ── 4. Global Middleware & Pipes ──────────────────────────────────────────
 
