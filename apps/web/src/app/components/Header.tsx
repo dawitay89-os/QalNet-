@@ -130,12 +130,20 @@ export default function Header({ lang, onLanguageChange, onSignUpClick, onSignIn
 
             {/* Auth Buttons */}
             {!authenticated && (
-              <button
-                onClick={onSignUpClick}
-                className="px-4 sm:px-6 py-2 bg-gradient-to-r from-[#d4af37] via-[#ecc860] to-[#d4af37] text-[#314fa0] font-black rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all text-xs sm:text-sm whitespace-nowrap"
-              >
-                {lang === 'en' ? 'Sign Up' : lang === 'am' ? 'ምዝገባ' : lang === 'om' ? 'Galmaa\'i' : 'ምዝገባ'}
-              </button>
+              <>
+                <button
+                  onClick={onSignInClick}
+                  className="px-4 sm:px-6 py-2 border-2 border-white/60 text-white font-bold rounded-full hover:bg-white/10 transition-all text-xs sm:text-sm whitespace-nowrap"
+                >
+                  {lang === 'en' ? 'Sign In' : lang === 'am' ? 'ወደ ውስጥ ግባ' : lang === 'om' ? 'Seeni' : 'Seeni'}
+                </button>
+                <button
+                  onClick={onSignUpClick}
+                  className="px-4 sm:px-6 py-2 bg-gradient-to-r from-[#d4af37] via-[#ecc860] to-[#d4af37] text-[#314fa0] font-black rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all text-xs sm:text-sm whitespace-nowrap"
+                >
+                  {lang === 'en' ? 'Sign Up' : lang === 'am' ? 'ምዝገባ' : lang === 'om' ? 'Galmaa\'i' : 'ምዝገባ'}
+                </button>
+              </>
             )}
 
             {/* Mobile Menu Toggle */}
@@ -181,12 +189,18 @@ export default function Header({ lang, onLanguageChange, onSignUpClick, onSignIn
               </Link>
             ))}
             {!authenticated && (
-              <div className="pt-2 border-t border-white/20">
+              <div className="pt-2 border-t border-white/20 flex flex-col gap-2">
                 <button
                   onClick={() => { onSignUpClick?.(); setMobileMenuOpen(false); }}
                   className="w-full px-4 py-3 bg-gradient-to-r from-[#d4af37] via-[#ecc860] to-[#d4af37] text-[#314fa0] font-black rounded-lg text-center"
                 >
                   {lang === 'en' ? 'Sign Up' : lang === 'am' ? 'ምዝገባ' : lang === 'om' ? 'Galmaa\'i' : 'ምዝገባ'}
+                </button>
+                <button
+                  onClick={() => { onSignInClick?.(); setMobileMenuOpen(false); }}
+                  className="w-full px-4 py-3 border-2 border-white/50 text-white font-bold rounded-lg text-center hover:bg-white/10 transition-all"
+                >
+                  {lang === 'en' ? 'Sign In' : lang === 'am' ? 'ወደ ውስጥ ግባ' : lang === 'om' ? 'Seeni' : 'Seeni'}
                 </button>
               </div>
             )}

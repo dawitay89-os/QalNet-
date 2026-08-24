@@ -94,7 +94,10 @@ export class PaymentsService implements OnModuleInit {
 
         const redis = new Redis(redisUrl, {
             enableReadyCheck: false,    // don't throw if Redis isn't ready
-            maxRetriesPerRequest: null, // let Redlock handle retries
+            maxRetriesPerRequest: 2,    // reject quickly when Redis is down —
+                                        // null would park commands in the offline
+                                        // queue forever and hang the request
+            connectTimeout: 5000,
             lazyConnect: true,          // don't connect until first command
             tls: isTls ? {} : undefined, // Upstash requires TLS (rediss://)
         });
@@ -815,7 +818,10 @@ export class PaymentsService implements OnModuleInit {
         provider: string,
         ctx: RlsContext,
     ): Promise<string> {
-        const existing = await this.repo.findPendingPayment(userId, equbId, round);
+        // Idempotent: reuse any existing record (pending OR paid) for this
+        // round. A paid row makes the pipeline short-circuit with
+        // "already been paid" instead of charging the member twice.
+        const existing = await this.repo.findExistingPayment(userId, equbId, round);
         if (existing) return existing.id;
 
         const created = await this.repo.createPendingPayment(

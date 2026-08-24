@@ -1,4 +1,4 @@
-import { Injectable, Logger, NotFoundException, BadRequestException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, BadRequestException, ForbiddenException } from '@nestjs/common';
 import {
     EqubsRepository,
     CreateEqubInput,
@@ -32,6 +32,36 @@ export class EqubsService {
         const equb = await this.repo.findById(id, userId);
         if (!equb) throw new NotFoundException('Equb not found');
         return equb;
+    }
+
+    /**
+     * Circle roster. Authorised for approved members, the host, and admins.
+     * Pending/rejected members and strangers are rejected with 403 so the
+     * members page can never be used to enumerate private circles.
+     */
+    async findMembers(equbId: string, userId: string, role: string) {
+        const equb = await this.repo.findById(equbId);
+        if (!equb) throw new NotFoundException('Equb not found');
+
+        const isPrivileged = role === 'admin' || equb.host_id === userId;
+        let membershipStatus: string | null = null;
+        if (!isPrivileged) {
+            membershipStatus = await this.repo.getMembershipStatus(equbId, userId);
+            if (membershipStatus !== 'approved') {
+                throw new ForbiddenException('Only circle members can view the member list');
+            }
+        }
+
+        const members = await this.repo.findMembers(equbId, equb.current_round);
+        return {
+            equb_id: equbId,
+            equb_name: equb.name,
+            current_round: equb.current_round,
+            total_rounds: equb.total_rounds,
+            member_count: members.length,
+            capacity: equb.total_rounds,
+            items: members,
+        };
     }
 
     async findMine(userId: string, limit?: number, offset?: number) {

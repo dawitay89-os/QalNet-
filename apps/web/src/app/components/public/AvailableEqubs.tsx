@@ -6,16 +6,11 @@ import type { Language } from '@/i18n/config';
 import api from '@/app/services/api';
 import type { EqubFormat } from '@qalnet/shared-types';
 
-// ── Types ────────────────────────────────────────────────────────────────────
-
 type CycleFilter = 'all' | 'daily' | 'weekly' | 'monthly';
 
 interface AvailableEqubsProps {
   lang: Language;
-  onJoinClick?: () => void;
 }
-
-// ── Helpers ──────────────────────────────────────────────────────────────────
 
 function typeLabel(type: Exclude<CycleFilter, 'all'>, lang: Language): string {
   const labels: Record<Language, Record<Exclude<CycleFilter, 'all'>, string>> = {
@@ -27,14 +22,7 @@ function typeLabel(type: Exclude<CycleFilter, 'all'>, lang: Language): string {
   return labels[lang]?.[type] ?? type;
 }
 
-
-function t(
-  lang: Language,
-  en: string,
-  am: string,
-  om: string,
-  ti?: string,
-): string {
+function t(lang: Language, en: string, am: string, om: string, ti?: string): string {
   if (lang === 'am') return am;
   if (lang === 'om') return om;
   if (lang === 'ti' && ti) return ti;
@@ -47,32 +35,14 @@ function formatETB(amount: number): string {
 
 function cadenceGradient(cadence: string): string {
   switch (cadence) {
-    case 'daily':
-      return 'from-blue-600 to-blue-700';
-    case 'weekly':
-      return 'from-emerald-600 to-emerald-700';
-    case 'monthly':
-      return 'from-purple-600 to-purple-700';
-    default:
-      return 'from-gray-600 to-gray-700';
+    case 'daily': return 'from-blue-600 to-blue-700';
+    case 'weekly': return 'from-emerald-600 to-emerald-700';
+    case 'monthly': return 'from-purple-600 to-purple-700';
+    default: return 'from-gray-600 to-gray-700';
   }
 }
 
-function cadenceBadge(cadence: string): string {
-  switch (cadence) {
-    case 'daily':
-      return 'bg-blue-100 text-blue-700 ring-1 ring-blue-200';
-    case 'weekly':
-      return 'bg-emerald-100 text-emerald-700 ring-1 ring-emerald-200';
-    case 'monthly':
-      return 'bg-purple-100 text-purple-700 ring-1 ring-purple-200';
-    default:
-      return 'bg-gray-100 text-gray-700 ring-1 ring-gray-200';
-  }
-}
-
-function cadenceIcon(cadence: string): React.ReactNode {
-  const cls = 'w-5 h-5';
+function cadenceIcon(cadence: string, cls = 'w-5 h-5'): React.ReactNode {
   switch (cadence) {
     case 'daily':
       return (
@@ -97,28 +67,10 @@ function cadenceIcon(cadence: string): React.ReactNode {
   }
 }
 
-// ── SVG Icons ────────────────────────────────────────────────────────────────
-
 function UsersIcon({ className = 'w-5 h-5' }: { className?: string }) {
   return (
     <svg className={className} fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
       <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
-    </svg>
-  );
-}
-
-function SeatIcon({ className = 'w-5 h-5' }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-    </svg>
-  );
-}
-
-function CheckCircleIcon({ className = 'w-5 h-5' }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
   );
 }
@@ -131,179 +83,27 @@ function ArrowRightIcon({ className = 'w-4 h-4' }: { className?: string }) {
   );
 }
 
-function SpinnerIcon({ className = 'w-4 h-4' }: { className?: string }) {
-  return (
-    <svg className={`${className} animate-spin`} fill="none" viewBox="0 0 24 24">
-      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-    </svg>
-  );
-}
-
-function XIcon({ className = 'w-5 h-5' }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-    </svg>
-  );
-}
-
-// ── Fallback Data ────────────────────────────────────────────────────────────
-
 const FALLBACK_FORMATS: EqubFormat[] = [
-  { id: 'offline-daily-300', name: 'Daily 300', description: 'Daily 300 Birr for 103 days', cadence: 'daily', contribution_amount: 300, total_rounds: 103, payout_amount: 30900, is_active: true, sort_order: 10, created_at: '', updated_at: '', active_circles: 3, open_seats: 12, members: 45 },
-  { id: 'offline-daily-500', name: 'Daily 500', description: 'Daily 500 Birr for 103 days', cadence: 'daily', contribution_amount: 500, total_rounds: 103, payout_amount: 51500, is_active: true, sort_order: 15, created_at: '', updated_at: '', active_circles: 5, open_seats: 8, members: 62 },
-  { id: 'offline-daily-1500', name: 'Daily 1,500', description: 'Daily 1,500 Birr for 103 days', cadence: 'daily', contribution_amount: 1500, total_rounds: 103, payout_amount: 154500, is_active: true, sort_order: 20, created_at: '', updated_at: '', active_circles: 2, open_seats: 5, members: 28 },
-  { id: 'offline-weekly-1000', name: 'Weekly 1,000', description: 'Weekly 1,000 Birr for 12 weeks', cadence: 'weekly', contribution_amount: 1000, total_rounds: 12, payout_amount: 12000, is_active: true, sort_order: 25, created_at: '', updated_at: '', active_circles: 4, open_seats: 16, members: 32 },
-  { id: 'offline-weekly-2000', name: 'Weekly 2,000', description: 'Weekly 2,000 Birr for 12 weeks', cadence: 'weekly', contribution_amount: 2000, total_rounds: 12, payout_amount: 24000, is_active: true, sort_order: 30, created_at: '', updated_at: '', active_circles: 3, open_seats: 10, members: 26 },
-  { id: 'offline-weekly-5000', name: 'Weekly 5,000', description: 'Weekly 5,000 Birr for 12 weeks', cadence: 'weekly', contribution_amount: 5000, total_rounds: 12, payout_amount: 60000, is_active: true, sort_order: 35, created_at: '', updated_at: '', active_circles: 1, open_seats: 6, members: 18 },
-  { id: 'offline-monthly-5000', name: 'Monthly 5,000', description: 'Monthly 5,000 Birr for 6 months', cadence: 'monthly', contribution_amount: 5000, total_rounds: 6, payout_amount: 30000, is_active: true, sort_order: 38, created_at: '', updated_at: '', active_circles: 6, open_seats: 20, members: 48 },
-  { id: 'offline-monthly-10000', name: 'Monthly 10,000', description: 'Monthly 10,000 Birr for 6 months', cadence: 'monthly', contribution_amount: 10000, total_rounds: 6, payout_amount: 60000, is_active: true, sort_order: 40, created_at: '', updated_at: '', active_circles: 4, open_seats: 14, members: 34 },
-  { id: 'offline-monthly-20000', name: 'Monthly 20,000', description: 'Monthly 20,000 Birr for 6 months', cadence: 'monthly', contribution_amount: 20000, total_rounds: 6, payout_amount: 120000, is_active: true, sort_order: 45, created_at: '', updated_at: '', active_circles: 2, open_seats: 8, members: 16 },
+  { id: 'daily-300', name: 'Daily 300', description: 'Save 300 ETB daily and receive 30,900 ETB at the end of 103 days', cadence: 'daily', contribution_amount: 300, total_rounds: 103, payout_amount: 30900, is_active: true, sort_order: 10, created_at: '', updated_at: '', active_circles: 3, open_seats: 12, members: 45 },
+  { id: 'daily-500', name: 'Daily 500', description: 'Save 500 ETB daily and receive 51,500 ETB at the end of 103 days', cadence: 'daily', contribution_amount: 500, total_rounds: 103, payout_amount: 51500, is_active: true, sort_order: 15, created_at: '', updated_at: '', active_circles: 5, open_seats: 8, members: 62 },
+  { id: 'daily-1500', name: 'Daily 1,500', description: 'Save 1,500 ETB daily and receive 154,500 ETB at the end of 103 days', cadence: 'daily', contribution_amount: 1500, total_rounds: 103, payout_amount: 154500, is_active: true, sort_order: 20, created_at: '', updated_at: '', active_circles: 2, open_seats: 5, members: 28 },
+  { id: 'weekly-1000', name: 'Weekly 1,000', description: 'Save 1,000 ETB weekly and receive 12,000 ETB after 12 weeks', cadence: 'weekly', contribution_amount: 1000, total_rounds: 12, payout_amount: 12000, is_active: true, sort_order: 25, created_at: '', updated_at: '', active_circles: 4, open_seats: 16, members: 32 },
+  { id: 'weekly-2000', name: 'Weekly 2,000', description: 'Save 2,000 ETB weekly and receive 24,000 ETB after 12 weeks', cadence: 'weekly', contribution_amount: 2000, total_rounds: 12, payout_amount: 24000, is_active: true, sort_order: 30, created_at: '', updated_at: '', active_circles: 3, open_seats: 10, members: 26 },
+  { id: 'weekly-5000', name: 'Weekly 5,000', description: 'Save 5,000 ETB weekly and receive 60,000 ETB after 12 weeks', cadence: 'weekly', contribution_amount: 5000, total_rounds: 12, payout_amount: 60000, is_active: true, sort_order: 35, created_at: '', updated_at: '', active_circles: 1, open_seats: 6, members: 18 },
+  { id: 'monthly-5000', name: 'Monthly 5,000', description: 'Save 5,000 ETB monthly and receive 30,000 ETB after 6 months', cadence: 'monthly', contribution_amount: 5000, total_rounds: 6, payout_amount: 30000, is_active: true, sort_order: 38, created_at: '', updated_at: '', active_circles: 6, open_seats: 20, members: 48 },
+  { id: 'monthly-10000', name: 'Monthly 10,000', description: 'Save 10,000 ETB monthly and receive 60,000 ETB after 6 months', cadence: 'monthly', contribution_amount: 10000, total_rounds: 6, payout_amount: 60000, is_active: true, sort_order: 40, created_at: '', updated_at: '', active_circles: 4, open_seats: 14, members: 34 },
+  { id: 'monthly-20000', name: 'Monthly 20,000', description: 'Save 20,000 ETB monthly and receive 120,000 ETB after 6 months', cadence: 'monthly', contribution_amount: 20000, total_rounds: 6, payout_amount: 120000, is_active: true, sort_order: 45, created_at: '', updated_at: '', active_circles: 2, open_seats: 8, members: 16 },
 ];
-
-// ── Confirmation Modal ───────────────────────────────────────────────────────
-
-function JoinConfirmModal({
-  format,
-  lang,
-  onConfirm,
-  onCancel,
-  joining,
-}: {
-  format: EqubFormat;
-  lang: Language;
-  onConfirm: () => void;
-  onCancel: () => void;
-  joining: boolean;
-}) {
-  const amount = formatETB(format.contribution_amount);
-  const payout = formatETB(format.payout_amount);
-  const openSeats = format.open_seats ?? 0;
-
-  return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4" role="dialog" aria-modal="true">
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onCancel} />
-
-      {/* Modal */}
-      <div className="relative bg-white rounded-2xl shadow-2xl max-w-md w-full mx-auto overflow-hidden animate-[eth-bounce-in_0.3s_ease-out]">
-        {/* Header */}
-        <div className={`bg-gradient-to-r ${cadenceGradient(format.cadence)} text-white p-5`}>
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium opacity-80">
-                {t(lang, 'Join Equb', 'Equb ጋር ተቀላቀል', "Equb Gaar Galmaa'aa")}
-              </p>
-              <p className="text-xl font-bold mt-1">{amount} {t(lang, 'ETB', 'ብር', 'Birr')}</p>
-            </div>
-            <button
-              onClick={onCancel}
-              className="p-1 hover:bg-white/20 rounded-full transition-colors"
-              aria-label="Close"
-            >
-              <XIcon className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Body */}
-        <div className="p-5 space-y-4">
-          <div className="space-y-3">
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-gray-500">{t(lang, 'Format', 'ቅርጸት', 'Fooramaatii')}</span>
-              <span className="font-semibold text-gray-900">{format.name}</span>
-            </div>
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-gray-500">{t(lang, 'Frequency', 'ድግስ', 'Sadarkaa')}</span>
-              <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${cadenceBadge(format.cadence)}`}>
-                {cadenceIcon(format.cadence)}
-                {typeLabel(format.cadence as Exclude<CycleFilter, 'all'>, lang)}
-              </span>
-            </div>
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-gray-500">{t(lang, 'Duration', 'ጊዜ', 'Yeroo')}</span>
-              <span className="font-semibold text-gray-900">
-                {format.total_rounds}{' '}
-                {format.cadence === 'daily'
-                  ? t(lang, 'days', 'ቀናት', 'guyyaa')
-                  : format.cadence === 'weekly'
-                  ? t(lang, 'weeks', 'ሳምንታት', 'torban')
-                  : t(lang, 'months', 'ወራት', "ji'aa")}
-              </span>
-            </div>
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-gray-500">{t(lang, 'Total Payout', 'ጠቅላላ ክፍያ', "Baasii Guutuu")}</span>
-              <span className="font-bold text-emerald-600">{payout} {t(lang, 'ETB', 'ብር', 'Birr')}</span>
-            </div>
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-gray-500">{t(lang, 'Available Seats', 'ባዶ ቦታዎች', 'Fakkiin Foddaawwanii')}</span>
-              <span className={`font-semibold ${openSeats > 0 ? 'text-emerald-600' : 'text-red-500'}`}>
-                {openSeats > 0
-                  ? t(lang, `${openSeats} seats`, `${openSeats} ቦታ`, `${openSeats} fakkiin`)
-                  : t(lang, 'Full', 'ሙሉ', "Guutuu")}
-              </span>
-            </div>
-          </div>
-
-          {/* Divider */}
-          <div className="border-t border-gray-100" />
-
-          {/* Note */}
-          <p className="text-xs text-gray-500 leading-relaxed">
-            {t(
-              lang,
-              'By joining, you agree to contribute the stated amount each cycle until all rounds are completed. You will be placed in a circle automatically.',
-              'በመቀላቀል፣ ሁሉንም ዙሮች እስከሚጠናቀቁ ድረስ በየግዜው የተቀመጠውን መጠን መስ bufio ማድረግን ይስማማሉ።',
-              "Galmaa'uu kee irraa, hunda dryyaaleen hundaalmarttii hin taalle haalaattii waliigalaa kee irratti galii kee quuqamaa kee godhisaadhu jedhamuun waliigala.",
-            )}
-          </p>
-        </div>
-
-        {/* Footer */}
-        <div className="p-5 pt-0 flex gap-3">
-          <button
-            onClick={onCancel}
-            className="flex-1 px-4 py-3 rounded-xl border-2 border-gray-200 text-gray-700 font-semibold text-sm hover:bg-gray-50 transition-colors"
-          >
-            {t(lang, 'Cancel', 'ሰርዝ', 'Haquu')}
-          </button>
-          <button
-            onClick={onConfirm}
-            disabled={joining || openSeats === 0}
-            className="flex-1 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
-          >
-            {joining ? (
-              <>
-                <SpinnerIcon className="w-4 h-4" />
-                {t(lang, 'Joining...', 'በመቀላቀል ላይ...', "Galmaa'aa jira...")}
-              </>
-            ) : (
-              <>
-                {t(lang, 'Confirm Join', 'ተቀላቀል ያረጋግጡ', "Galmaa'uu Ejjamna")}
-                <ArrowRightIcon className="w-4 h-4" />
-              </>
-            )}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ── Format Card ──────────────────────────────────────────────────────────────
 
 function FormatCard({
   format,
   lang,
-  onJoin,
-  joining,
+  onNavigate,
   index,
 }: {
   format: EqubFormat;
   lang: Language;
-  onJoin: (f: EqubFormat) => void;
-  joining: boolean;
+  onNavigate: (id: string) => void;
   index: number;
 }) {
   const amount = formatETB(format.contribution_amount);
@@ -311,14 +111,17 @@ function FormatCard({
   const openSeats = format.open_seats ?? 0;
   const members = format.members ?? 0;
   const isFull = openSeats === 0;
-  const seatPercent = format.total_rounds > 0 ? Math.round((members / format.total_rounds) * 100) : 0;
+  const totalCapacity = format.total_rounds;
+  const seatPercent = totalCapacity > 0 ? Math.round((members / totalCapacity) * 100) : 0;
+  const durationLabel = format.cadence === 'daily' ? t(lang, 'days', 'ቀናት', 'guyyaa')
+    : format.cadence === 'weekly' ? t(lang, 'weeks', 'ሳምንታት', 'torban')
+    : t(lang, 'months', 'ወራት', "ji'aa");
 
   return (
     <div
       className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group"
       style={{ animationDelay: `${index * 60}ms` }}
     >
-      {/* Header */}
       <div className={`bg-gradient-to-r ${cadenceGradient(format.cadence)} text-white p-4`}>
         <div className="flex items-start justify-between gap-2">
           <div className="flex-1 min-w-0">
@@ -329,16 +132,18 @@ function FormatCard({
               {t(lang, 'Payout', 'ክፍያ', 'Baasii')} {payout} {t(lang, 'ETB', 'ብር', 'Birr')}
             </p>
           </div>
-          <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-white/20 text-white backdrop-blur-sm`}>
-            {cadenceIcon(format.cadence)}
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-white/20 text-white backdrop-blur-sm">
+            {cadenceIcon(format.cadence, 'w-3.5 h-3.5')}
             {typeLabel(format.cadence as Exclude<CycleFilter, 'all'>, lang)}
           </span>
         </div>
       </div>
 
-      {/* Body */}
       <div className="p-4 flex-1 flex flex-col">
-        <h4 className="font-bold text-gray-900 text-base mb-3">{format.name}</h4>
+        <h4 className="font-bold text-gray-900 text-base mb-1">{format.name}</h4>
+        {format.description && (
+          <p className="text-xs text-gray-500 mb-3 leading-relaxed line-clamp-2">{format.description}</p>
+        )}
 
         <div className="space-y-2 mb-4 text-sm flex-1">
           <div className="flex items-center justify-between">
@@ -358,12 +163,7 @@ function FormatCard({
               {t(lang, 'Duration', 'ጊዜ', 'Yeroo')}
             </span>
             <span className="font-semibold text-gray-900">
-              {format.total_rounds}{' '}
-              {format.cadence === 'daily'
-                ? t(lang, 'days', 'ቀናት', 'guyyaa')
-                : format.cadence === 'weekly'
-                ? t(lang, 'weeks', 'ሳምንታት', 'torban')
-                : t(lang, 'months', 'ወራት', "ji'aa")}
+              {format.total_rounds} {durationLabel}
             </span>
           </div>
           <div className="flex items-center justify-between">
@@ -371,11 +171,12 @@ function FormatCard({
               <UsersIcon className="w-4 h-4" />
               {t(lang, 'Members', 'አባላት', 'Meechaloota')}
             </span>
-            <span className="font-semibold text-gray-900">{members}</span>
+            <span className="font-semibold text-gray-900">
+              {members} {t(lang, 'joined', 'ተቀላቀሉ', "galmaa'aman")}
+            </span>
           </div>
         </div>
 
-        {/* Capacity bar */}
         <div className="mb-4">
           <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
             <div
@@ -387,7 +188,7 @@ function FormatCard({
           </div>
           <div className="flex items-center justify-between mt-1.5">
             <p className="text-xs text-gray-500">
-              {members}/{format.total_rounds} {t(lang, 'seats', 'ቦታዎች', 'fakkiin')}
+              {members}/{totalCapacity} {t(lang, 'seats', 'ቦታዎች', 'fakkiin')}
             </p>
             {openSeats > 0 ? (
               <p className="text-xs font-semibold text-emerald-600">
@@ -401,36 +202,27 @@ function FormatCard({
           </div>
         </div>
 
-        {/* Join Button */}
         <div className="mt-auto">
           <button
-            onClick={() => onJoin(format)}
-            disabled={joining || isFull}
+            onClick={() => onNavigate(format.id)}
+            disabled={isFull}
             className={`
               w-full font-bold rounded-xl transition-all duration-200
               py-3 px-4 text-sm
               flex items-center justify-center gap-2
               focus:outline-none focus:ring-2 focus:ring-offset-2
               ${
-                joining
-                  ? 'bg-blue-500 text-white cursor-wait focus:ring-blue-400'
-                  : isFull
+                isFull
                   ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                   : 'bg-blue-600 text-white hover:bg-blue-700 active:scale-[0.98] focus:ring-blue-500 shadow-sm hover:shadow-md'
               }
             `}
-            aria-busy={joining}
           >
-            {joining ? (
-              <>
-                <SpinnerIcon className="w-4 h-4" />
-                {t(lang, 'Processing...', 'በመቀላቀል ላይ...', "Galmaa'aa jira...")}
-              </>
-            ) : isFull ? (
+            {isFull ? (
               t(lang, 'Circle Full', 'ክብሎ ሙሉ ነው', 'Golaa Guutuu')
             ) : (
               <>
-                {t(lang, 'Join Now', 'አሁን ተቀላቀል', "Amma Galmaa'aa")}
+                {t(lang, 'View Details', 'ዝርዝር ይመልከቱ', "Fayyadama ilaali")}
                 <ArrowRightIcon className="w-4 h-4" />
               </>
             )}
@@ -440,8 +232,6 @@ function FormatCard({
     </div>
   );
 }
-
-// ── Loading Skeleton ─────────────────────────────────────────────────────────
 
 function LoadingSkeleton() {
   return (
@@ -465,19 +255,14 @@ function LoadingSkeleton() {
   );
 }
 
-// ── Main Component ───────────────────────────────────────────────────────────
-
-export default function AvailableEqubs({ lang, onJoinClick }: AvailableEqubsProps) {
+export default function AvailableEqubs({ lang }: AvailableEqubsProps) {
   const router = useRouter();
   const [formats, setFormats] = useState<EqubFormat[]>([]);
   const [loading, setLoading] = useState(true);
   const [offline, setOffline] = useState(false);
   const [filter, setFilter] = useState<CycleFilter>('all');
-  const [joiningId, setJoiningId] = useState<string | null>(null);
-  const [confirmFormat, setConfirmFormat] = useState<EqubFormat | null>(null);
   const [animating, setAnimating] = useState(false);
 
-  // Load formats
   useEffect(() => {
     let cancelled = false;
     api.equbAPI
@@ -514,37 +299,13 @@ export default function AvailableEqubs({ lang, onJoinClick }: AvailableEqubsProp
       .filter((g) => g.items.length > 0);
   }, [visible]);
 
-  const handleJoinRequest = useCallback((format: EqubFormat) => {
-    setConfirmFormat(format);
-  }, []);
+  const totalMembers = useMemo(() => formats.reduce((sum, f) => sum + (f.members ?? 0), 0), [formats]);
+  const totalOpenSeats = useMemo(() => formats.reduce((sum, f) => sum + (f.open_seats ?? 0), 0), [formats]);
+  const totalCircles = useMemo(() => formats.reduce((sum, f) => sum + (f.active_circles ?? 0), 0), [formats]);
 
-  const handleConfirmJoin = useCallback(async () => {
-    if (!confirmFormat) return;
-    setJoiningId(confirmFormat.id);
-
-    try {
-      if (offline) {
-        setJoiningId(null);
-        setConfirmFormat(null);
-        await router.push(`/equbs/${confirmFormat.id}`);
-        return;
-      }
-
-      const { equbId } = await api.equbAPI.joinFormat(confirmFormat.id);
-      setJoiningId(null);
-      setConfirmFormat(null);
-      await router.push(`/equbs/${equbId}`);
-    } catch (err) {
-      setJoiningId(null);
-      setConfirmFormat(null);
-      console.error('Join error:', err);
-      try {
-        await router.push(`/equbs/${confirmFormat.id}`);
-      } catch (navErr) {
-        console.error('Navigation error:', navErr);
-      }
-    }
-  }, [confirmFormat, offline, router]);
+  const handleViewDetails = useCallback((formatId: string) => {
+    router.push(`/equb-formats/${formatId}`);
+  }, [router]);
 
   const filterOptions: { key: CycleFilter; label: string }[] = [
     { key: 'all', label: t(lang, 'All', 'ሁሉንም', 'Hunda') },
@@ -556,22 +317,48 @@ export default function AvailableEqubs({ lang, onJoinClick }: AvailableEqubsProp
   return (
     <section className="w-full py-8 sm:py-10 md:py-14 px-4 sm:px-6">
       <div className="w-full max-w-7xl mx-auto">
-        {/* Header */}
         <div className="mb-6 sm:mb-8">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white mb-2 drop-shadow-lg">
-            {t(lang, 'Available Equbs', 'የሚገኙ እቁቦች', "Equbu Jiran")}
-          </h2>
-          <p className="text-sm sm:text-base text-white/70 max-w-xl">
+          <div className="flex items-center gap-2 mb-3">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white drop-shadow-lg">
+              {t(lang, 'Available Equbs', 'የሚገኙ እቁቦች', "Equbu Jiran")}
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-white/70 max-w-xl ml-10">
             {t(
               lang,
-              'Choose a format that fits your budget and start building your savings today.',
-              'ከበጀትዎ ጋር የሚስማማ ቅርጸት ይምረጡ።',
-              'Bajata kee wajjin walsimu filadhu.',
+              'Pick a savings plan that fits your budget. Join a circle, contribute regularly, and receive the full pot when your turn arrives.',
+              'ከበጀትዎ ጋር የሚስማማ የቁጠባ ዕቅድ ይምረጡ። በክበብ ውስጥ ተቀላቀሉ፣ በየግዜው አስተዋይ አድርጉ፣ ጊዜዎ ሲደርስ ሙሉ በሙሉ ይቀበሉ።',
+              'Bajata kee wajjin walsimu filadhu. Golaa keessatti galmaa\'u, yeroo hundaa kaffali, yeroon kee guutuu fudhadhu.',
             )}
           </p>
         </div>
 
-        {/* Offline Banner */}
+        {!loading && !offline && formats.length > 0 && (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/10">
+              <p className="text-2xl font-black text-white">{totalMembers.toLocaleString()}</p>
+              <p className="text-xs text-white/50 font-medium">{t(lang, 'Active Members', 'ንቅ አባላት', 'Miseensa Hojirra')}</p>
+            </div>
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/10">
+              <p className="text-2xl font-black text-white">{totalCircles}</p>
+              <p className="text-xs text-white/50 font-medium">{t(lang, 'Active Circles', 'ንቅ ክበቦች', 'Golaa Hojirra')}</p>
+            </div>
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/10">
+              <p className="text-2xl font-black text-emerald-400">{totalOpenSeats}</p>
+              <p className="text-xs text-white/50 font-medium">{t(lang, 'Open Seats', 'ክፍት ቦታ', 'Fakkiin Banuu')}</p>
+            </div>
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/10">
+              <p className="text-2xl font-black text-white">{formats.length}</p>
+              <p className="text-xs text-white/50 font-medium">{t(lang, 'Plans Available', 'የሚገኙ ዕቅዶች', 'Filannoo Jira')}</p>
+            </div>
+          </div>
+        )}
+
         {offline && (
           <div className="mb-6 bg-amber-500/20 border border-amber-400/40 rounded-xl px-4 py-3 flex items-center gap-3">
             <svg className="w-5 h-5 text-amber-300 shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
@@ -588,7 +375,6 @@ export default function AvailableEqubs({ lang, onJoinClick }: AvailableEqubsProp
           </div>
         )}
 
-        {/* Filter Buttons */}
         <div className="mb-6 flex flex-wrap gap-2 sm:gap-3">
           {filterOptions.map((opt) => (
             <button
@@ -608,7 +394,6 @@ export default function AvailableEqubs({ lang, onJoinClick }: AvailableEqubsProp
           ))}
         </div>
 
-        {/* Content */}
         {loading ? (
           <LoadingSkeleton />
         ) : (
@@ -635,8 +420,7 @@ export default function AvailableEqubs({ lang, onJoinClick }: AvailableEqubsProp
                       key={format.id}
                       format={format}
                       lang={lang}
-                      onJoin={handleJoinRequest}
-                      joining={joiningId === format.id}
+                      onNavigate={handleViewDetails}
                       index={gi * 3 + fi}
                     />
                   ))}
@@ -659,17 +443,6 @@ export default function AvailableEqubs({ lang, onJoinClick }: AvailableEqubsProp
           </div>
         )}
       </div>
-
-      {/* Confirmation Modal */}
-      {confirmFormat && (
-        <JoinConfirmModal
-          format={confirmFormat}
-          lang={lang}
-          onConfirm={handleConfirmJoin}
-          onCancel={() => setConfirmFormat(null)}
-          joining={joiningId === confirmFormat.id}
-        />
-      )}
     </section>
   );
 }

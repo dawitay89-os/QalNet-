@@ -11,6 +11,7 @@
  */
 
 import {
+    BadRequestException,
     Body,
     Controller,
     Get,
@@ -60,7 +61,13 @@ export class PaymentsController {
         @Query('equb_id') equbId: string,
         @Query('round') round: string,
     ) {
-        return this.paymentsService.getPendingPayments(equbId, parseInt(round, 10));
+        // Validate explicitly — an undefined param reaching the SQL layer
+        // surfaces as a confusing 500 (postgres rejects undefined values).
+        const roundNumber = Number(round);
+        if (!equbId || !Number.isInteger(roundNumber) || roundNumber < 0) {
+            throw new BadRequestException('equb_id and a non-negative integer round are required query parameters');
+        }
+        return this.paymentsService.getPendingPayments(equbId, roundNumber);
     }
 
     // ── POST /api/v1/payments/checkout ───────────────────────────────────────

@@ -216,6 +216,32 @@ export class PaymentsRepository {
     }
 
     /**
+     * Any payment for this (member, equb, round) regardless of status — used
+     * by checkout to make repeat payments idempotent. Without it an
+     * already-paid round would silently spawn a fresh pending record and be
+     * charged again by auto-debit.
+     */
+    async findExistingPayment(
+        userId: string,
+        equbId: string,
+        roundNumber: number,
+    ): Promise<PaymentRecord | null> {
+        const sql = getPool();
+
+        const rows = await sql<PaymentRecord[]>`
+      SELECT *
+      FROM payments
+      WHERE user_id     = ${userId}
+        AND equb_id     = ${equbId}
+        AND round_number = ${roundNumber}
+      ORDER BY created_at DESC
+      LIMIT 1
+    `;
+
+        return rows[0] ?? null;
+    }
+
+    /**
      * SELECT ... FOR UPDATE — must be called inside inTransaction().
      * Locks the payment row so no other process can change it
      * until the transaction commits.

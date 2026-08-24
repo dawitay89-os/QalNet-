@@ -88,6 +88,7 @@ function makeRepoMock() {
         getMembership: jest.fn(),
         getActiveFeeConfig: jest.fn(),
         findPendingPayment: jest.fn(),
+        findExistingPayment: jest.fn(),
         createPendingPayment: jest.fn(),
         lockPaymentForUpdate: jest.fn(),
         deductWalletBalance: jest.fn(),
@@ -193,6 +194,7 @@ describe('PaymentsService.checkout', () => {
     describe('wallet happy path (§3.3 double-payment prevention)', () => {
         beforeEach(() => {
             repo.findPendingPayment.mockResolvedValue(null);
+            repo.findExistingPayment.mockResolvedValue(null);
             repo.createPendingPayment.mockResolvedValue({ id: 'pay-1' });
             repo.lockPaymentForUpdate.mockResolvedValue(PENDING_PAYMENT);
             repo.deductWalletBalance.mockResolvedValue(true);
@@ -272,6 +274,7 @@ describe('PaymentsService.checkout', () => {
     describe('external payment init', () => {
         beforeEach(() => {
             repo.findPendingPayment.mockResolvedValue(null);
+            repo.findExistingPayment.mockResolvedValue(null);
             repo.createPendingPayment.mockResolvedValue({ id: 'pay-2' });
         });
 

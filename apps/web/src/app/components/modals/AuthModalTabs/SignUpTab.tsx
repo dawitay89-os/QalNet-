@@ -386,19 +386,19 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
   return (
     <div>
       {/* Progress Steps */}
-      <div className="mb-8">
-        <div className="flex justify-between items-center mb-4">
+      <div className="mb-6 sm:mb-8">
+        <div className="flex justify-between items-center mb-3 sm:mb-4">
           {[1, 2, 3, 4, 5].map((s) => (
             <div key={s} className="flex flex-col items-center flex-1 min-w-0">
               <div
-                className={`flex items-center justify-center w-8 h-8 sm:w-12 sm:h-12 rounded-full font-bold text-sm transition-all mb-2 ${s <= step
+                className={`flex items-center justify-center w-7 h-7 sm:w-12 sm:h-12 rounded-full font-bold text-xs sm:text-sm transition-all mb-1.5 sm:mb-2 ${s <= step
                   ? 'bg-[#314fa0] text-white shadow-lg'
                   : 'bg-white/40 text-gray-900 border border-white/60'
                   }`}
               >
                 {s < step ? '✓' : s}
               </div>
-              <p className="text-xs text-gray-800 font-semibold text-center">
+              <p className="text-[10px] sm:text-xs text-gray-800 font-semibold text-center">
                 {s === 1 ? 'Personal' : s === 2 ? 'Contact' : s === 3 ? 'Fayda' : s === 4 ? 'OTP' : 'PIN'}
               </p>
             </div>
@@ -413,8 +413,8 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
       </div>
 
       {/* Step Indicator */}
-      <div className="mb-6 pb-4 border-b border-gray-200">
-        <h3 className="text-lg font-bold text-gray-800">
+      <div className="mb-4 sm:mb-6 pb-3 sm:pb-4 border-b border-gray-200">
+        <h3 className="text-base sm:text-lg font-bold text-gray-800">
           {step === 1
             ? lang === 'en'
               ? 'Personal Information'
@@ -446,7 +446,7 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          className="space-y-5"
+          className="space-y-4 sm:space-y-5"
         >
           <FormInput
             label={lang === 'en' ? '👤 First Name' : '👤 መጀመሪያ ስም'}
@@ -468,7 +468,7 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
 
           <button
             onClick={handleNext}
-            className="w-full py-3 bg-[#314fa0] text-white font-bold rounded-lg hover:bg-[#2a4183] transition-all duration-200 mt-8"
+            className="w-full py-2.5 sm:py-3 bg-[#314fa0] text-white font-bold rounded-lg hover:bg-[#2a4183] transition-all duration-200 mt-6 sm:mt-8 text-sm"
           >
             {lang === 'en' ? 'Next →' : 'ቀጥል →'}
           </button>
@@ -481,7 +481,7 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          className="space-y-5"
+          className="space-y-4 sm:space-y-5"
         >
           <FormInput
             label={lang === 'en' ? '📱 Phone Number' : '📱 ስልክ ቁጥር'}
@@ -503,16 +503,16 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
             hint={lang === 'en' ? 'Must contain @gmail.com' : '@gmail.com ያስፈልግ'}
           />
 
-          <div className="flex gap-3 mt-8">
+          <div className="flex gap-2.5 sm:gap-3 mt-6 sm:mt-8">
             <button
               onClick={handleBack}
-              className="flex-1 py-3 border-2 border-[#314fa0] text-[#314fa0] font-bold rounded-lg hover:bg-gray-50 transition-all"
+              className="flex-1 py-2.5 sm:py-3 border-2 border-[#314fa0] text-[#314fa0] font-bold rounded-lg hover:bg-gray-50 transition-all text-sm"
             >
               {lang === 'en' ? '← Back' : '← ተመለስ'}
             </button>
             <button
               onClick={handleNext}
-              className="flex-1 py-3 bg-[#314fa0] text-white font-bold rounded-lg hover:bg-[#2a4183] transition-all"
+              className="flex-1 py-2.5 sm:py-3 bg-[#314fa0] text-white font-bold rounded-lg hover:bg-[#2a4183] transition-all text-sm"
             >
               {lang === 'en' ? 'Next →' : 'ቀጥል →'}
             </button>
@@ -526,7 +526,7 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          className="space-y-5"
+          className="space-y-4 sm:space-y-5"
         >
           <FormInput
             label={lang === 'en' ? '🆔 Fayda Number' : '🆔 Fayda ቁጥር'}
@@ -544,17 +544,17 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
             </p>
           )}
 
-          <div className="flex gap-3 mt-8">
+          <div className="flex gap-2.5 sm:gap-3 mt-6 sm:mt-8">
             <button
               onClick={handleBack}
-              className="flex-1 py-3 border-2 border-[#314fa0] text-[#314fa0] font-bold rounded-lg hover:bg-gray-50 transition-all"
+              className="flex-1 py-2.5 sm:py-3 border-2 border-[#314fa0] text-[#314fa0] font-bold rounded-lg hover:bg-gray-50 transition-all text-sm"
             >
               {lang === 'en' ? '← Back' : '← ተመለስ'}
             </button>
             <button
               onClick={handleVerifyFayda}
               disabled={fayda.loading || otp.sending}
-              className="flex-1 py-3 bg-[#314fa0] text-white font-bold rounded-lg hover:bg-[#2a4183] transition-all disabled:opacity-50"
+              className="flex-1 py-2.5 sm:py-3 bg-[#314fa0] text-white font-bold rounded-lg hover:bg-[#2a4183] transition-all disabled:opacity-50 text-sm"
             >
               {fayda.loading || otp.sending
                 ? lang === 'en'
@@ -582,7 +582,7 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          className="space-y-5"
+          className="space-y-4 sm:space-y-5"
         >
           <div className="bg-white/35 border border-white/60 rounded-lg p-4">
             <p className="text-sm text-gray-900">
@@ -626,17 +626,17 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
                 : 'ኮድ እንደገና ይላኩ'}
           </button>
 
-          <div className="flex gap-3 mt-8">
+          <div className="flex gap-2.5 sm:gap-3 mt-6 sm:mt-8">
             <button
               onClick={handleBack}
-              className="flex-1 py-3 border-2 border-[#314fa0] text-[#314fa0] font-bold rounded-lg hover:bg-gray-50 transition-all"
+              className="flex-1 py-2.5 sm:py-3 border-2 border-[#314fa0] text-[#314fa0] font-bold rounded-lg hover:bg-gray-50 transition-all text-sm"
             >
               {lang === 'en' ? '← Back' : '← ተመለስ'}
             </button>
             <button
               onClick={handleVerifyOtp}
               disabled={otp.verifying}
-              className="flex-1 py-3 bg-[#314fa0] text-white font-bold rounded-lg hover:bg-[#2a4183] transition-all disabled:opacity-50"
+              className="flex-1 py-2.5 sm:py-3 bg-[#314fa0] text-white font-bold rounded-lg hover:bg-[#2a4183] transition-all disabled:opacity-50 text-sm"
             >
               {otp.verifying
                 ? lang === 'en'
@@ -656,7 +656,7 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          className="space-y-5"
+          className="space-y-4 sm:space-y-5"
         >
           <div className="bg-white/35 border border-white/60 rounded-lg p-4">
             <p className="text-sm text-gray-900">
@@ -683,17 +683,17 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
             </p>
           )}
 
-          <div className="flex gap-3 mt-8">
+          <div className="flex gap-2.5 sm:gap-3 mt-6 sm:mt-8">
             <button
               onClick={handleBack}
-              className="flex-1 py-3 border-2 border-[#314fa0] text-[#314fa0] font-bold rounded-lg hover:bg-gray-50 transition-all"
+              className="flex-1 py-2.5 sm:py-3 border-2 border-[#314fa0] text-[#314fa0] font-bold rounded-lg hover:bg-gray-50 transition-all text-sm"
             >
               {lang === 'en' ? '← Back' : '← ተመለስ'}
             </button>
             <button
               onClick={handleSubmit}
               disabled={isLoading}
-              className="flex-1 py-3 bg-[#314fa0] text-white font-bold rounded-lg hover:bg-[#2a4183] transition-all disabled:opacity-50"
+              className="flex-1 py-2.5 sm:py-3 bg-[#314fa0] text-white font-bold rounded-lg hover:bg-[#2a4183] transition-all disabled:opacity-50 text-sm"
             >
               {isLoading
                 ? '⏳ Creating...'

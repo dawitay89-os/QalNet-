@@ -34,6 +34,15 @@ export default function ChoiceFlow({
   onError,
 }: ChoiceFlowProps) {
   const [stage, setStage] = useState<FlowStage>('choice');
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+
+  // Reset to choice screen whenever the modal (re)opens
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
+    if (isOpen) {
+      setStage('choice');
+    }
+  }
 
   // Handle going back from auth screens to choice
   const handleBackToChoice = () => {
@@ -101,10 +110,10 @@ export default function ChoiceFlow({
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="bg-gradient-to-r from-[#314fa0] to-[#2a4183] px-8 py-6 flex justify-between items-center">
+              <div className="bg-gradient-to-r from-[#314fa0] to-[#2a4183] px-4 sm:px-8 py-4 sm:py-6 flex justify-between items-center">
                 <div>
-                  <h2 className="text-2xl font-black text-white">QalNet</h2>
-                  <p className="text-sm text-white/80 font-semibold mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-white">QalNet</h2>
+                  <p className="text-xs sm:text-sm text-white/80 font-semibold mt-1">
                     {lang === 'en'
                       ? "Ethiopia's Digital Equb"
                       : 'የኢትዮጵያ ዲጂታል Equb'}
@@ -113,21 +122,14 @@ export default function ChoiceFlow({
                 <div className="flex gap-2">
                   <button
                     onClick={handleBackToChoice}
-                    className="text-xl text-white hover:opacity-70 transition-all px-3 py-2 rounded-lg hover:bg-white/20"
+                    className="text-lg sm:text-xl text-white hover:opacity-70 transition-all px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg hover:bg-white/20"
                     title={lang === 'en' ? 'Back' : 'ተመለስ'}
                   >
                     ←
                   </button>
                   <button
-                    onClick={() => {
-                      const shouldClose = confirm(
-                        lang === 'en'
-                          ? 'Are you sure you want to close? You must register to access the system.'
-                          : 'እርግጠኛ ናችሁ ወደ ውስጥ ለመዝጋት?'
-                      );
-                      if (shouldClose) onClose();
-                    }}
-                    className="text-2xl text-white hover:opacity-70 transition-all"
+                    onClick={onClose}
+                    className="text-xl sm:text-2xl text-white hover:opacity-70 transition-all"
                   >
                     ✕
                   </button>
@@ -135,7 +137,7 @@ export default function ChoiceFlow({
               </div>
 
               {/* Content */}
-              <div className="overflow-y-auto max-h-[calc(90vh-120px)] p-8">
+              <div className="overflow-y-auto max-h-[calc(90vh-120px)] p-4 sm:p-8">
                 <SignUpTab
                   lang={lang}
                   onSuccess={handleAuthSuccess}
@@ -164,10 +166,10 @@ export default function ChoiceFlow({
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="bg-gradient-to-r from-[#314fa0] to-[#2a4183] px-8 py-6 flex justify-between items-center">
+              <div className="bg-gradient-to-r from-[#314fa0] to-[#2a4183] px-4 sm:px-8 py-4 sm:py-6 flex justify-between items-center">
                 <div>
-                  <h2 className="text-2xl font-black text-white">QalNet</h2>
-                  <p className="text-sm text-white/80 font-semibold mt-1">
+                  <h2 className="text-xl sm:text-2xl font-black text-white">QalNet</h2>
+                  <p className="text-xs sm:text-sm text-white/80 font-semibold mt-1">
                     {lang === 'en'
                       ? "Ethiopia's Digital Equb"
                       : 'የኢትዮጵያ ዲጂታል Equb'}
@@ -176,21 +178,14 @@ export default function ChoiceFlow({
                 <div className="flex gap-2">
                   <button
                     onClick={handleBackToChoice}
-                    className="text-xl text-white hover:opacity-70 transition-all px-3 py-2 rounded-lg hover:bg-white/20"
+                    className="text-lg sm:text-xl text-white hover:opacity-70 transition-all px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg hover:bg-white/20"
                     title={lang === 'en' ? 'Back' : 'ተመለስ'}
                   >
                     ←
                   </button>
                   <button
-                    onClick={() => {
-                      const shouldClose = confirm(
-                        lang === 'en'
-                          ? 'Are you sure you want to close? You must register to access the system.'
-                          : 'እርግጠኛ ናችሁ ወደ ውስጥ ለመዝጋት?'
-                      );
-                      if (shouldClose) onClose();
-                    }}
-                    className="text-2xl text-white hover:opacity-70 transition-all"
+                    onClick={onClose}
+                    className="text-xl sm:text-2xl text-white hover:opacity-70 transition-all"
                   >
                     ✕
                   </button>
@@ -198,7 +193,7 @@ export default function ChoiceFlow({
               </div>
 
               {/* Content */}
-              <div className="overflow-y-auto max-h-[calc(90vh-120px)] p-8">
+              <div className="overflow-y-auto max-h-[calc(90vh-120px)] p-4 sm:p-8">
                 <SignInTab
                   lang={lang}
                   onSuccess={handleAuthSuccess}

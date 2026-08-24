@@ -16,7 +16,7 @@
  *   DELETE /api/v1/admin/equb-formats/:id
  */
 
-import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, UseGuards, Logger } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, UseGuards, Logger } from '@nestjs/common';
 import { EqubFormatsService } from './equb-formats.service';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../common/guards/roles.guard';
@@ -55,24 +55,30 @@ export class EqubFormatsController {
 
     // ── Member: join a format ────────────────────────────────────────────────
 
+    /**
+     * `:id` accepts the format UUID or its stable slug (e.g. "daily-300") —
+     * the web app deep-links by slug, so a strict UUID pipe would reject
+     * every fallback-catalogue link with a confusing 400.
+     *
+     * Authentication is required: memberships reference real users, and the
+     * web app already gates the join button behind sign-in.
+     */
     @Post('equb-formats/:id/join')
+    @UseGuards(JwtAuthGuard)
     async joinFormat(
-        @CurrentUser() user: JwtPayload | undefined,
-        @Param('id', ParseUUIDPipe) id: string,
+        @CurrentUser() user: JwtPayload,
+        @Param('id') id: string,
         @Body() body?: JoinBody,
     ) {
-        const guestData = isJoinBody(body) ? body : undefined;
-
-        const userId =
-            user?.sub ||
-            guestData?.phoneNumber ||
-            `guest_${Date.now()}_${Math.random().toString(36).substring(7)}`;
-
-        if (!user?.sub) {
-            this.logger.log(`Guest join attempt for format ${id} by ${userId}`);
+        const formatRef = (id ?? '').trim();
+        if (!formatRef || formatRef.length > 120) {
+            throw new BadRequestException('A valid equb format id or slug is required');
         }
 
-        return this.formatsService.joinFormat(id, userId, guestData);
+        // Optional personalisation for the welcome notification.
+        const guestData = isJoinBody(body) ? body : undefined;
+
+        return this.formatsService.joinFormat(formatRef, user.sub, guestData);
     }
 
     // ── Admin CRUD ────────────────────────────────────────────────────────────

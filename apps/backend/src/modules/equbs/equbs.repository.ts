@@ -63,6 +63,48 @@ export class EqubsRepository {
         return rows[0]?.name ?? null;
     }
 
+    /**
+     * Roster for the circle members page. Returns approved members with
+     * identity + join date, plus whether they have paid the current round so
+     * the UI can show contribution standing at a glance.
+     */
+    async findMembers(equbId: string, currentRound: number): Promise<any[]> {
+        const sql = getPool();
+        return sql`
+            SELECT
+                m.id AS membership_id,
+                m.user_id,
+                u.first_name,
+                u.last_name,
+                u.profile_photo,
+                m.status,
+                m.joined_at,
+                EXISTS (
+                    SELECT 1 FROM payments p
+                    WHERE p.equb_id = ${equbId}
+                      AND p.user_id = m.user_id
+                      AND p.round_number = ${currentRound}
+                      AND p.payment_status = 'paid'
+                ) AS paid_current_round
+            FROM memberships m
+            JOIN users u ON u.id = m.user_id
+            WHERE m.equb_id = ${equbId}
+              AND m.status = 'approved'
+            ORDER BY m.joined_at ASC
+        `;
+    }
+
+    /** Minimal status probe used to authorise roster access. */
+    async getMembershipStatus(equbId: string, userId: string): Promise<string | null> {
+        const sql = getPool();
+        const rows = await sql`
+            SELECT status FROM memberships
+            WHERE equb_id = ${equbId} AND user_id = ${userId}
+            LIMIT 1
+        `;
+        return rows[0]?.status ?? null;
+    }
+
     async findAll(limit = 100, offset = 0): Promise<any[]> {
         const sql = getPool();
         const safeLimit = clampPaging(limit, 1, 200);

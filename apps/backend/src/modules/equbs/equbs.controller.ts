@@ -39,6 +39,15 @@ export class EqubsController {
     }
 
     /**
+     * Roster for the circle members page. Visible to approved members,
+     * the host, and admins — everyone else gets 403.
+     */
+    @Get(':id/members')
+    async getMembers(@CurrentUser() user: JwtPayload, @Param('id') id: string) {
+        return this.equbsService.findMembers(id, user.sub, user.role);
+    }
+
+    /**
      * Direct Equb creation is ADMIN-ONLY.
      * Regular members must POST /api/v1/equbs/requests and wait for
      * admin approval — enforced here at the role level (defense in depth).

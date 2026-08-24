@@ -149,7 +149,7 @@ export default function Home() {
 
         {/* Available Equbs */}
         <div id="available-equbs">
-          <AvailableEqubs lang={lang} onJoinClick={() => setShowAuthModal(true)} />
+          <AvailableEqubs lang={lang} />
         </div>
 
         {/* How It Works */}

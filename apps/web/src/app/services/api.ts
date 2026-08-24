@@ -843,6 +843,28 @@ export interface PendingMembership {
   equb_total_rounds: number;
 }
 
+/** A member of a specific circle (GET /equbs/:id/members). */
+export interface EqubMember {
+  membership_id: string;
+  user_id: string;
+  first_name: string;
+  last_name: string;
+  profile_photo?: string | null;
+  status: string;
+  joined_at: string;
+  paid_current_round: boolean;
+}
+
+export interface EqubMembersResponse {
+  equb_id: string;
+  equb_name: string;
+  current_round: number;
+  total_rounds: number;
+  member_count: number;
+  capacity: number;
+  items: EqubMember[];
+}
+
 export const adminAPI = {
   /**
    * GET /api/v1/admin/stats
@@ -1101,6 +1123,14 @@ export const equbAPI = {
   getById: (id: string) => request<EqubGroup>(`/equbs/${id}`, { method: 'GET' }),
 
   getMine: () => request<EqubGroup[]>('/equbs/mine', { method: 'GET' }),
+
+  /**
+   * GET /api/v1/equbs/:id/members
+   * Circle roster — approved members with join date and current-round
+   * payment standing. Members, the host, and admins only.
+   */
+  getMembers: (id: string) =>
+    request<EqubMembersResponse>(`/equbs/${id}/members`, { method: 'GET' }),
 
   /**
    * POST /api/v1/equbs

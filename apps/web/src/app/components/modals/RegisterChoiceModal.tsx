@@ -78,9 +78,9 @@ export default function RegisterChoiceModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#314fa0] to-[#2a4183] px-8 py-4 text-center">
-          <h2 className="text-xl font-black text-white mb-1">QalNet</h2>
-          <p className="text-white/90 font-semibold text-sm">
+        <div className="bg-gradient-to-r from-[#314fa0] to-[#2a4183] px-4 sm:px-8 py-3 sm:py-4 text-center">
+          <h2 className="text-lg sm:text-xl font-black text-white mb-1">QalNet</h2>
+          <p className="text-white/90 font-semibold text-xs sm:text-sm">
             {lang === 'en'
               ? 'Ethiopia\'s Digital Equb Platform'
               : lang === 'am'
@@ -90,16 +90,16 @@ export default function RegisterChoiceModal({
         </div>
 
         {/* Content */}
-        <div className="p-6">
-          <div className="mb-6 text-center">
-            <h3 className="text-xl font-bold text-gray-800 mb-1">
+        <div className="p-4 sm:p-6">
+          <div className="mb-4 sm:mb-6 text-center">
+            <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-1">
               {lang === 'en'
                 ? 'Welcome to QalNet'
                 : lang === 'am'
                 ? 'ወደ QalNet ደህና መጡ'
                 : 'Gara QalNet faakkaatu'}
             </h3>
-            <p className="text-sm text-gray-600">
+            <p className="text-xs sm:text-sm text-gray-600">
               {lang === 'en'
                 ? 'Are you a new member or returning?'
                 : lang === 'am'
@@ -109,13 +109,13 @@ export default function RegisterChoiceModal({
           </div>
 
           {/* Two Pill-Shaped Buttons */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2.5 sm:gap-3">
             {/* Sign Up Button */}
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={onSignUp}
-              className="w-full bg-white text-[#314fa0] px-6 py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all duration-300"
+              className="w-full bg-white text-[#314fa0] px-4 sm:px-6 py-2.5 sm:py-3 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all duration-300"
             >
               <span>✍️</span>
               <span>{lang === 'en' ? 'Create New Account' : lang === 'am' ? 'አዲስ መስተዋወቅ ፍጠር' : 'Akkaunt Haaraa Uumuu'}</span>
@@ -126,7 +126,7 @@ export default function RegisterChoiceModal({
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={onSignIn}
-              className="w-full bg-white text-[#314fa0] px-6 py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all duration-300"
+              className="w-full bg-white text-[#314fa0] px-4 sm:px-6 py-2.5 sm:py-3 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all duration-300"
             >
               <span>🔐</span>
               <span>{lang === 'en' ? 'I Already Have an Account' : lang === 'am' ? 'ቀድሞ መስተዋወቅ አለብኝ' : 'Akkaunt Jira'}</span>
@@ -134,30 +134,30 @@ export default function RegisterChoiceModal({
           </div>
 
           {/* Trust Badges */}
-          <div className="mt-6 pt-4 border-t border-gray-200">
-            <p className="text-center text-xs text-gray-600 mb-3">
+          <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-gray-200">
+            <p className="text-center text-[10px] sm:text-xs text-gray-600 mb-2 sm:mb-3">
               {lang === 'en'
                 ? 'Trusted by thousands of Ethiopians'
                 : lang === 'am'
                 ? 'በሺዎች ኢትዮጵያውያን የታመኑ'
                 : 'Liqimuun Waaqeffataa Sabaa Itiyoophiya'}
             </p>
-            <div className="flex justify-center items-center gap-4 text-gray-600">
+            <div className="flex justify-center items-center gap-3 sm:gap-4 text-gray-600">
               <div className="text-center">
-                <div className="text-lg mb-1">🔒</div>
-                <p className="text-xs font-semibold">
+                <div className="text-base sm:text-lg mb-1">🔒</div>
+                <p className="text-[10px] sm:text-xs font-semibold">
                   {lang === 'en' ? 'Secure' : lang === 'am' ? 'ደህንነት' : 'Nageenya'}
                 </p>
               </div>
               <div className="text-center">
-                <div className="text-lg mb-1">✅</div>
-                <p className="text-xs font-semibold">
+                <div className="text-base sm:text-lg mb-1">✅</div>
+                <p className="text-[10px] sm:text-xs font-semibold">
                   {lang === 'en' ? 'Verified' : lang === 'am' ? 'ታገዙ' : 'Himitamte'}
                 </p>
               </div>
               <div className="text-center">
-                <div className="text-lg mb-1">⚡</div>
-                <p className="text-xs font-semibold">
+                <div className="text-base sm:text-lg mb-1">⚡</div>
+                <p className="text-[10px] sm:text-xs font-semibold">
                   {lang === 'en' ? 'Instant' : lang === 'am' ? 'ወዲያውኑ' : 'Yeroo'}
                 </p>
               </div>

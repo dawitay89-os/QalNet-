@@ -89,19 +89,16 @@ export default function AuthModal({
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#314fa0] to-[#2a4183] px-8 py-6 flex justify-between items-center">
+            <div className="bg-gradient-to-r from-[#314fa0] to-[#2a4183] px-4 sm:px-8 py-4 sm:py-6 flex justify-between items-center">
               <div>
-                <h2 className="text-2xl font-black text-white">QalNet</h2>
-                <p className="text-sm text-white/80 font-semibold mt-1">
+                <h2 className="text-xl sm:text-2xl font-black text-white">QalNet</h2>
+                <p className="text-xs sm:text-sm text-white/80 font-semibold mt-1">
                   {lang === 'en' ? 'Ethiopia\'s Digital Equb' : 'የኢትዮጵያ ዲጂታል Equb'}
                 </p>
               </div>
               <button
-                onClick={() => {
-                  const shouldClose = confirm('Are you sure you want to close? You must register to access the system.');
-                  if (shouldClose) onClose();
-                }}
-                className="text-2xl text-white hover:opacity-70 transition-all"
+                onClick={onClose}
+                className="text-xl sm:text-2xl text-white hover:opacity-70 transition-all"
               >
                 ✕
               </button>
@@ -113,20 +110,20 @@ export default function AuthModal({
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex-1 py-4 px-4 font-bold text-sm transition-all flex items-center justify-center gap-2 ${
+                  className={`flex-1 py-3 sm:py-4 px-2 sm:px-4 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 sm:gap-2 ${
                     activeTab === tab.id
                       ? 'bg-[#314fa0] text-white border-b-4 border-[#2a4183]'
                       : 'bg-transparent text-gray-700 hover:bg-white/30'
                   }`}
                 >
-                  <span className="text-lg">{tab.icon}</span>
-                  <span className="hidden sm:inline">{tab.label}</span>
+                  <span className="text-base sm:text-lg">{tab.icon}</span>
+                  <span>{tab.label}</span>
                 </button>
               ))}
             </div>
 
             {/* Content */}
-            <div className="overflow-y-auto max-h-[calc(90vh-180px)] p-8">
+            <div className="overflow-y-auto max-h-[calc(90vh-180px)] p-4 sm:p-8">
               <AnimatePresence mode="wait">
                 {activeTab === 'signup' && (
                   <motion.div

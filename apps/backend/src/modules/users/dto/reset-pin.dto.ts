@@ -9,7 +9,7 @@
 import { IsString, Matches, MaxLength, MinLength } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
-export class ResetPinDto {
+export class AdminResetPinDto {
     @ApiProperty({
         description: 'New PIN/password — min 8 chars, must contain a letter and a number',
         example: '1234QN1234!',

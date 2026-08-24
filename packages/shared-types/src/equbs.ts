@@ -118,6 +118,8 @@ export type FormatCadence = 'daily' | 'weekly' | 'monthly';
  */
 export interface EqubFormat {
     id: string;
+    /** Stable human-readable ref (e.g. "daily-300"); URLs and joins may use it instead of the UUID. */
+    slug?: string | null;
     name: string;
     description: string | null;
     cadence: FormatCadence;

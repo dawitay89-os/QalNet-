@@ -70,7 +70,7 @@ export default function FormInput({
 
     return (
         <div className="flex flex-col gap-1">
-            <label className="block text-sm font-bold text-gray-900">
+            <label className="block text-xs sm:text-sm font-bold text-gray-900">
                 {label}
             </label>
 
@@ -89,10 +89,10 @@ export default function FormInput({
                     disabled={disabled}
                     autoComplete={autoComplete}
                     className={[
-                        'w-full py-2.5 rounded-lg border text-sm transition-colors duration-150',
+                        'w-full py-2 sm:py-2.5 rounded-lg border text-sm transition-colors duration-150',
                          'focus:outline-none focus:ring-2',
-                        icon ? 'pl-10' : 'px-4',
-                        isPassword ? 'pr-11' : 'pr-4',
+                        icon ? 'pl-10' : 'px-3 sm:px-4',
+                        isPassword ? 'pr-11' : 'pr-3 sm:pr-4',
                         disabled ? 'bg-gray-100 cursor-not-allowed text-gray-500' : 'bg-white/40 text-gray-900',
                         error
                             ? 'border-red-400 focus:ring-red-300'
@@ -103,7 +103,7 @@ export default function FormInput({
                     <button
                         type="button"
                         onClick={() => setShowPassword((v) => !v)}
-                        className="absolute right-3 p-1 rounded-full text-gray-400 hover:text-[#314fa0] hover:bg-gray-100 transition-colors"
+                        className="absolute right-2 sm:right-3 p-1 rounded-full text-gray-400 hover:text-[#314fa0] hover:bg-gray-100 transition-colors"
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                         tabIndex={-1}
                     >
@@ -113,11 +113,11 @@ export default function FormInput({
             </div>
 
             {hint && !error && (
-                <p className="text-xs text-gray-400">{hint}</p>
+                <p className="text-[10px] sm:text-xs text-gray-400">{hint}</p>
             )}
 
             {error && (
-                <p className="text-xs text-red-500 font-medium">{error}</p>
+                <p className="text-[10px] sm:text-xs text-red-500 font-medium">{error}</p>
             )}
         </div>
     );

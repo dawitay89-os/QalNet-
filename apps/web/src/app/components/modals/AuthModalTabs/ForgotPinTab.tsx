@@ -158,7 +158,7 @@ export default function ForgotPinTab({ lang = defaultLanguage, onSuccess, onErro
 
   return (
     <div>
-      <h3 className="text-lg font-bold text-gray-800 mb-4">Reset Your PIN</h3>
+      <h3 className="text-base sm:text-lg font-bold text-gray-800 mb-3 sm:mb-4">Reset Your PIN</h3>
 
       {/* Step 1: Phone */}
       {step === 'phone' && (

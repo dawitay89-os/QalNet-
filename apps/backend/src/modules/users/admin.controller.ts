@@ -12,7 +12,7 @@ import { UsersService } from './users.service';
 import { AdminStatsService } from './admin-stats.service';
 import { AdminFinanceService } from './admin-finance.service';
 import { AdminOperationsService } from './admin-operations.service';
-import { ResetPinDto } from './dto/reset-pin.dto';
+import { AdminResetPinDto } from './dto/reset-pin.dto';
 import { UpdateRoleDto } from './dto/update-role.dto';
 import { UpdateKycDto } from './dto/update-kyc.dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
@@ -95,7 +95,7 @@ export class AdminController {
     async resetUserPin(
         @CurrentUser() user: JwtPayload,
         @Param('id') userId: string,
-        @Body() dto: ResetPinDto,
+        @Body() dto: AdminResetPinDto,
     ) {
         return this.usersService.resetUserPin(user.sub, userId, dto.new_pin);
     }

@@ -61,7 +61,7 @@ export class EqubFormatsRepository {
                 GROUP BY g.format_id
             )
             SELECT
-                f.id, f.name, f.description, f.cadence,
+                f.id, f.slug, f.name, f.description, f.cadence,
                 f.contribution_amount, f.total_rounds, f.payout_amount,
                 f.is_active, f.sort_order, f.created_at, f.updated_at,
                 COALESCE(cs.active_circles, 0)::int AS active_circles,
@@ -94,7 +94,7 @@ export class EqubFormatsRepository {
                 GROUP BY g.format_id
             )
             SELECT
-                f.id, f.name, f.description, f.cadence,
+                f.id, f.slug, f.name, f.description, f.cadence,
                 f.contribution_amount, f.total_rounds, f.payout_amount,
                 f.is_active, f.sort_order, f.created_at, f.updated_at,
                 COALESCE(cs.active_circles, 0)::int AS active_circles,
@@ -106,13 +106,18 @@ export class EqubFormatsRepository {
         `;
     }
 
+    /**
+     * Resolves a format by UUID or by its stable slug ("daily-300"). The
+     * id::text comparison keeps non-UUID inputs (slugs) from raising a cast
+     * error.
+     */
     async findActiveFormat(formatId: string): Promise<any | null> {
         const sql = getPool();
         const rows = await sql`
-            SELECT id, name, description, cadence, contribution_amount, total_rounds,
+            SELECT id, slug, name, description, cadence, contribution_amount, total_rounds,
                    payout_amount, is_active, sort_order, created_at, updated_at
             FROM equb_formats
-            WHERE id = ${formatId} AND is_active = TRUE
+            WHERE (id::text = ${formatId} OR slug = ${formatId}) AND is_active = TRUE
             LIMIT 1
         `;
         return rows[0] ?? null;
@@ -128,17 +133,37 @@ export class EqubFormatsRepository {
 
     // ── Admin CRUD ────────────────────────────────────────────────────────────
 
+    /**
+     * Deterministic slug (cadence-amount, e.g. "weekly-2000") with fallbacks
+     * when the base slug is already taken by a different-rounds variant.
+     */
+    private buildSlugCandidates(cadence: string, amount: number, rounds: number): string[] {
+        const base = `${cadence}-${Math.trunc(amount)}`;
+        return [base, `${base}-r${rounds}`, `${base}-r${rounds}-${Date.now().toString(36)}`];
+    }
+
     async createFormat(input: CreateFormatInput, adminId: string): Promise<any> {
         return withAdminContext(adminId, async (tx) => {
+            const candidates = this.buildSlugCandidates(
+                input.cadence,
+                input.contribution_amount,
+                input.total_rounds,
+            );
+            const taken = await tx`
+                SELECT slug FROM equb_formats WHERE slug = ANY(${candidates})
+            `;
+            const takenSet = new Set(taken.map((r: any) => r.slug));
+            const slug = candidates.find((c) => !takenSet.has(c)) ?? candidates[0];
+
             const [format] = await tx`
                 INSERT INTO equb_formats
-                    (name, description, cadence, contribution_amount, total_rounds, is_active, sort_order)
+                    (name, description, cadence, contribution_amount, total_rounds, is_active, sort_order, slug)
                 VALUES
                     (${input.name}, ${input.description ?? null}, ${input.cadence},
                      ${input.contribution_amount}, ${input.total_rounds},
-                     ${input.is_active ?? true}, ${input.sort_order ?? 0})
+                     ${input.is_active ?? true}, ${input.sort_order ?? 0}, ${slug})
                 RETURNING
-                    id, name, description, cadence, contribution_amount,
+                    id, slug, name, description, cadence, contribution_amount,
                     total_rounds, payout_amount, is_active, sort_order, created_at, updated_at
             `;
             return { ...format, active_circles: 0, open_seats: 0, members: 0 };
@@ -159,7 +184,7 @@ export class EqubFormatsRepository {
                     updated_at = CURRENT_TIMESTAMP
                 WHERE id = ${formatId}
                 RETURNING
-                    id, name, description, cadence, contribution_amount,
+                    id, slug, name, description, cadence, contribution_amount,
                     total_rounds, payout_amount, is_active, sort_order, created_at, updated_at
             `;
             return rows[0] ?? null;
@@ -192,22 +217,25 @@ export class EqubFormatsRepository {
     async joinFormatCircle(formatId: string, userId: string): Promise<any> {
         const ctx = { userId, userRole: 'participant' as const };
         return inTransaction(ctx, async (tx) => {
+            // Accept either the format UUID or its stable slug; lock the row
+            // so concurrent joins cannot race.
             const [format] = await tx`
-                SELECT id, name, description, cadence, contribution_amount, total_rounds
+                SELECT id, slug, name, description, cadence, contribution_amount, total_rounds
                 FROM equb_formats
-                WHERE id = ${formatId} AND is_active = TRUE
+                WHERE (id::text = ${formatId} OR slug = ${formatId}) AND is_active = TRUE
                 FOR UPDATE
             `;
             if (!format) {
                 return { success: false, error: 'FORMAT_NOT_FOUND', message: 'Equb format not found or inactive' };
             }
+            const resolvedId: string = format.id;
 
             // Already a member of some circle spawned from this format?
             const existing = await tx`
                 SELECT g.id AS equb_id, g.status
                 FROM equb_groups g
                 JOIN memberships m ON m.equb_id = g.id
-                WHERE g.format_id = ${formatId}
+                WHERE g.format_id = ${resolvedId}
                   AND m.user_id = ${userId}
                   AND m.status = 'approved'
                 LIMIT 1
@@ -225,7 +253,7 @@ export class EqubFormatsRepository {
                     FROM memberships m
                     WHERE m.equb_id = g.id AND m.status = 'approved'
                 ) counts ON TRUE
-                WHERE g.format_id = ${formatId}
+                WHERE g.format_id = ${resolvedId}
                   AND g.status IN ('open', 'active')
                   AND g.total_rounds - counts.member_count > 0
                 ORDER BY g.created_at DESC
@@ -247,7 +275,7 @@ export class EqubFormatsRepository {
                     VALUES
                         (${hostId[0].id}, ${format.name}, ${format.description},
                          ${format.contribution_amount * format.total_rounds}, ${format.contribution_amount},
-                         ${CADENCE_DAYS[format.cadence as FormatCadence]}, ${format.total_rounds}, ${formatId})
+                         ${CADENCE_DAYS[format.cadence as FormatCadence]}, ${format.total_rounds}, ${resolvedId})
                     RETURNING id AS equb_id, total_rounds, status
                 `;
                 circle = { ...spawned, member_count: 0 };

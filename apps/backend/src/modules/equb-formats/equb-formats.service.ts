@@ -152,16 +152,15 @@ export class EqubFormatsService {
      * circle for that format (reusing one with open seats, or starting a new
      * one hosted by the platform). Membership is approved instantly.
      *
-     * Supports both authenticated users and guests (unauthenticated).
-     * Guest users identified by phone number or temporary ID.
+     * Authentication is enforced by the controller; `userId` is always a
+     * real user id.
      */
     async joinFormat(
         formatId: string,
         userId: string,
         guestData?: { phoneNumber?: string; firstName?: string; lastName?: string },
     ) {
-        const isGuest = !userId.startsWith('guest_') === false && !guestData?.phoneNumber;
-        this.logger.log(`Join attempt: user=${userId} format=${formatId} guest=${isGuest}`);
+        this.logger.log(`Join attempt: user=${userId} format=${formatId}`);
 
         const result = await this.repo.joinFormatCircle(formatId, userId);
 
@@ -170,18 +169,21 @@ export class EqubFormatsService {
             throw new BadRequestException(result.message);
         }
 
-        // Best-effort welcome notification.
-        const format = await this.repo.findActiveFormat(formatId);
-        if (format) {
-            const memberName = guestData?.firstName
-                ? ` ${guestData.firstName}`
-                : '';
+        // Best-effort welcome notification (skip when already a member —
+        // re-joining an existing circle should not spam the inbox).
+        if (!result.alreadyMember) {
+            const format = await this.repo.findActiveFormat(formatId);
+            if (format) {
+                const memberName = guestData?.firstName
+                    ? ` ${guestData.firstName}`
+                    : '';
 
-            this.notifyUser(
-                userId,
-                `Welcome to ${format.name}`,
-                `You joined "${format.name}" — a ${format.cadence} circle of ETB ${format.contribution_amount.toLocaleString()} for ${format.total_rounds} rounds.${memberName ? ` Hi${memberName}!` : ''} Your first contribution is due when the circle starts.`,
-            );
+                this.notifyUser(
+                    userId,
+                    `Welcome to ${format.name}`,
+                    `You joined "${format.name}" — a ${format.cadence} circle of ETB ${format.contribution_amount.toLocaleString()} for ${format.total_rounds} rounds.${memberName ? ` Hi${memberName}!` : ''} Your first contribution is due when the circle starts.`,
+                );
+            }
         }
 
         return {

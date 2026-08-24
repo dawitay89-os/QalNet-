@@ -6,6 +6,7 @@ import { Language, defaultLanguage } from '@/i18n/config';
 import FormInput from '@/app/components/forms/FormInput';
 import FormButton from '@/app/components/forms/FormButton';
 import FormSuccess from '@/app/components/forms/FormSuccess';
+import FormError from '@/app/components/forms/FormError';
 import { useAuth, TwoFactorRequiredError } from '@/app/context/AuthContext';
 import { ValidationSchema } from '@/app/utils/validation';
 
@@ -20,6 +21,7 @@ export default function SignInTab({ lang = defaultLanguage, onSuccess, onError }
   const [formData, setFormData] = useState({ phoneNumber: '', pin: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [successMessage, setSuccessMessage] = useState('');
+  const [submitError, setSubmitError] = useState('');
   const [mfaToken, setMfaToken] = useState<string | null>(null);
   const [otpCode, setOtpCode] = useState('');
   const [twoFactorLoading, setTwoFactorLoading] = useState(false);
@@ -65,6 +67,7 @@ export default function SignInTab({ lang = defaultLanguage, onSuccess, onError }
   };
 
   const handleSubmit = async () => {
+    setSubmitError('');
     try {
       if (!validateForm()) {
         onError?.('Validation Error', 'Please check your phone and PIN');
@@ -83,6 +86,7 @@ export default function SignInTab({ lang = defaultLanguage, onSuccess, onError }
         return;
       }
       const message = error instanceof Error ? error.message : 'Sign in failed';
+      setSubmitError(message);
       onError?.('Error', message);
     }
   };
@@ -149,10 +153,14 @@ export default function SignInTab({ lang = defaultLanguage, onSuccess, onError }
   }
 
   return (
-    <div className="space-y-4">
-      <h3 className="text-lg font-bold text-gray-800 mb-4">
+    <div className="space-y-3 sm:space-y-4">
+      <h3 className="text-base sm:text-lg font-bold text-gray-800 mb-3 sm:mb-4">
         {lang === 'en' ? 'Sign In to Your Account' : lang === 'am' ? 'ወደ መስተዋወቅ ወደ ውስጥ ግባ' : lang === 'om' ? 'Seensa Akkauntaa Keessan' : 'Seensa Akkauntaa Keessan'}
       </h3>
+
+      {submitError && (
+        <FormError title="Sign In Failed" message={submitError} onDismiss={() => setSubmitError('')} />
+      )}
 
       <FormInput
         label={lang === 'en' ? 'Phone Number' : lang === 'am' ? 'ስልክ ቁጥር' : lang === 'om' ? 'Lakkoofsa Bilbilaa' : 'Lakkoofsa Bilbilaa'}
@@ -182,7 +190,7 @@ export default function SignInTab({ lang = defaultLanguage, onSuccess, onError }
         {isLoading ? '⏳ Processing...' : lang === 'en' ? 'Sign In' : lang === 'am' ? 'ወደ ውስጥ ግባ' : 'Seensa'}
       </FormButton>
 
-      <p className="text-xs text-gray-500 text-center">
+      <p className="text-[11px] sm:text-xs text-gray-500 text-center">
         {lang === 'en' ? "Don't have an account? Click the \"Sign Up\" tab" : lang === 'am' ? 'መስተዋወቅ እንደሌገደበ? \"ምዝገባ\" tab ን ጠቅ ያድርጉ' : 'Akkaunt hin qabaatu? \"Galmaa\" tab keessatti cuqaasi'}
       </p>
     </div>

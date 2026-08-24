@@ -64,8 +64,11 @@ export function getPool(): Sql {
         connect_timeout: 60, // raised from 10s — Neon pooler can take up to ~30s on cold start
 
         // SSL — defer to the connection string flags (sslmode + channel_binding)
-        // Setting ssl:'require' here conflicts with channel_binding=require on the pooler
-        ssl: { rejectUnauthorized: false },
+        // Setting ssl:'require' here conflicts with channel_binding=require on the pooler.
+        // Local Postgres servers don't support SSL — skip it for localhost connections.
+        ssl: /^postgres(ql)?:\/\/[^@/]*@(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(url)
+            ? false
+            : { rejectUnauthorized: false },
 
         // Log unexpected connection closures (pool reconnects automatically
         // on the next query)
