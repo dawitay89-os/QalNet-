@@ -339,6 +339,7 @@ export class EqubsRepository {
                 UPDATE equb_groups
                 SET status       = 'active',
                     current_round = 1,
+                    activated_at  = NOW(),
                     updated_at   = NOW()
                 WHERE id = ${equbId}
                   AND status = 'open'

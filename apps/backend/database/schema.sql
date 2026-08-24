@@ -148,6 +148,7 @@ CREATE TABLE equb_groups (
   status              equb_status    NOT NULL DEFAULT 'open',
   social_fund_balance NUMERIC(15, 2) NOT NULL DEFAULT 0.00 CHECK (social_fund_balance >= 0.00),
   format_id           UUID           REFERENCES equb_formats(id) ON DELETE SET NULL,
+  activated_at        TIMESTAMP WITH TIME ZONE,
   created_at          TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
   updated_at          TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );

@@ -283,6 +283,19 @@ async function autoMigrate(sql: Sql): Promise<void> {
             ALTER TABLE users
                 ADD COLUMN IF NOT EXISTS fayda_id_hash VARCHAR(64)
         `);
+
+        // Migration 018: activated_at anchors the first lottery window of
+        // each Equb (see tasks/lottery.task.ts).
+        await sql.unsafe(`
+            ALTER TABLE equb_groups
+                ADD COLUMN IF NOT EXISTS activated_at TIMESTAMPTZ
+        `);
+        await sql.unsafe(`
+            UPDATE equb_groups
+            SET activated_at = updated_at
+            WHERE activated_at IS NULL
+              AND status IN ('active', 'completed')
+        `);
         await sql.unsafe(`
             CREATE INDEX IF NOT EXISTS idx_users_fayda_id_hash
                 ON users (fayda_id_hash) WHERE fayda_id_hash IS NOT NULL

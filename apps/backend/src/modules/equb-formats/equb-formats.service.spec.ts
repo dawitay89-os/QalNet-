@@ -182,7 +182,7 @@ describe('EqubFormatsService.joinFormat', () => {
             expect.objectContaining({
                 user_id: 'user-1',
                 category: 'operational',
-                title: 'Welcome to your Equb',
+                title: 'Welcome to Daily 300',
                 body: expect.stringContaining('Daily 300'),
             }),
         );

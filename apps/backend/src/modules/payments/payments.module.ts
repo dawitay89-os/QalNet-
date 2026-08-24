@@ -15,6 +15,7 @@ import { AuctionController } from './auction.controller';
 import { PaymentsService } from './payments.service';
 import { PaymentsRepository } from './payments.repository';
 import { DebitTask } from './tasks/debit.task';
+import { LotteryTask } from './tasks/lottery.task';
 import { PaymentProviderService } from './providers/payment-provider.service';
 import { ChapaPaymentProvider } from './providers/chapa.provider';
 import { TelebirrPaymentProvider } from './providers/telebirr.provider';
@@ -26,6 +27,7 @@ import { SandboxPaymentProvider } from './providers/sandbox.provider';
         PaymentsService,
         PaymentsRepository,
         DebitTask,
+        LotteryTask,
         PaymentProviderService,
         ChapaPaymentProvider,
         TelebirrPaymentProvider,

@@ -113,6 +113,17 @@ export interface LotteryDrawListItem {
     winner_phone: string;
 }
 
+/**
+ * An active Equb whose contribution window has elapsed and whose current
+ * round has not been drawn yet — a candidate for the scheduled lottery task.
+ */
+export interface DueEqubRecord {
+    id: string;
+    name: string;
+    cycle_days: number;
+    current_round: number;
+}
+
 export interface EqubRoundInfo {
     id: string;
     host_id: string;
@@ -672,6 +683,42 @@ export class PaymentsRepository {
     }
 
     // ── Lottery ────────────────────────────────────────────────────────────
+
+    /**
+     * Returns every ACTIVE Equb whose current contribution window has
+     * elapsed and whose current round has not been drawn yet.
+     *
+     * Window anchors:
+     *   round 1   → activated_at (falls back to created_at)
+     *   round N>1 → draw_timestamp of the previous (latest) draw
+     *
+     * A draw is due when NOW() >= anchor + cycle_days, so daily (1),
+     * weekly (7) and monthly (30) Equbs each spin exactly one cycle
+     * after their previous draw / activation.
+     */
+    async findDueEqubs(now: Date = new Date()): Promise<DueEqubRecord[]> {
+        const sql = getPool();
+
+        return sql<DueEqubRecord[]>`
+      SELECT e.id, e.name, e.cycle_days, e.current_round
+      FROM equb_groups e
+      WHERE e.status = 'active'
+        AND e.current_round >= 1
+        AND NOT EXISTS (
+            SELECT 1 FROM lottery_draws d
+            WHERE d.equb_id      = e.id
+              AND d.round_number = e.current_round
+        )
+        AND ${now} >= COALESCE(
+                (SELECT MAX(d2.draw_timestamp)
+                 FROM lottery_draws d2
+                 WHERE d2.equb_id = e.id),
+                e.activated_at,
+                e.created_at
+            ) + make_interval(days => e.cycle_days)
+      ORDER BY e.created_at ASC
+    `;
+    }
 
     /**
      * Returns the lottery-eligible member set for a given round:
