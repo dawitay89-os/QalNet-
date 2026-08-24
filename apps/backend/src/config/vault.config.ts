@@ -106,8 +106,14 @@ export class VaultConfig {
     private static cache: QalNetSecrets | null = null;
 
     /**
-     * Loads secrets from AWS Secrets Manager in production,
-     * or from process.env in development (NODE_ENV !== 'production').
+     * Loads secrets from AWS Secrets Manager in production, or from
+     * process.env in development (NODE_ENV !== 'production').
+     *
+     * Transitional escape hatch: a production deployment that does not have
+     * AWS Secrets Manager wired up yet may set VAULT_SOURCE=env to load the
+     * secret bundle from environment variables instead. This is explicit,
+     * logged loudly at startup, and intended to be removed once AWS is
+     * provisioned — do NOT rely on it long-term.
      */
     static async load(): Promise<QalNetSecrets> {
         if (VaultConfig.cache) {
@@ -115,10 +121,21 @@ export class VaultConfig {
         }
 
         const isProduction = process.env.NODE_ENV === 'production';
+        const envFallback = process.env.VAULT_SOURCE === 'env';
 
-        VaultConfig.cache = isProduction
-            ? await fetchFromAWS()
-            : loadFromEnv();
+        if (isProduction && !envFallback) {
+            VaultConfig.cache = await fetchFromAWS();
+        } else {
+            if (isProduction && envFallback) {
+                // eslint-disable-next-line no-console
+                console.warn(
+                    '[VaultConfig] VAULT_SOURCE=env — production secrets are being read ' +
+                    'from environment variables. Migrate to AWS Secrets Manager and ' +
+                    'remove this flag.',
+                );
+            }
+            VaultConfig.cache = loadFromEnv();
+        }
 
         return VaultConfig.cache;
     }

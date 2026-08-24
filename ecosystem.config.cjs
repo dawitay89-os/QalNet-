@@ -14,9 +14,10 @@
 //   npm run pm2:restart   # restart both apps
 //   npm run pm2:stop      # stop both apps
 //
-// IMPORTANT: the backend is intentionally NOT given NODE_ENV=production.
-// That flag makes VaultConfig load secrets from AWS Secrets Manager;
-// this setup reads the same apps/backend/.env used by `npm run dev`.
+// The backend runs with NODE_ENV=production. Secrets are resolved by
+// VaultConfig; until AWS Secrets Manager is provisioned, apps/backend/.env
+// sets VAULT_SOURCE=env so the same local .env bundle is used (logged as a
+// warning at startup). Remove VAULT_SOURCE=env once AWS is wired up.
 // ========================================================================
 
 const path = require('node:path');
@@ -37,7 +38,7 @@ module.exports = {
             watch: false,
             kill_timeout: 10000,
             env: {
-                NODE_ENV: 'development',
+                NODE_ENV: 'production',
             },
         },
         {

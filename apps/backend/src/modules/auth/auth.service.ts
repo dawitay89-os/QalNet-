@@ -394,12 +394,12 @@ export class AuthService {
     /**
      * True when the supplied code is valid for the stored reset record.
      *
-     * In non-production environments a configurable universal code
-     * (default "818959") is also accepted for EVERY phone number. This is a
-     * temporary onboarding convenience — it lets registering customers finish
-     * phone verification without an SMS until the platform has obtained the
-     * government's permission/registration for SMS delivery. The universal
-     * code is NEVER honoured in production.
+     * In non-production environments a universal code can be accepted for
+     * EVERY phone number — a temporary onboarding convenience until SMS
+     * delivery is registered. It is DOUBLY gated: it requires an explicit
+     * ENABLE_DEV_OTP=true flag AND NODE_ENV !== 'production', and the code
+     * itself must be set via DEV_OTP (no built-in default). Never honoured
+     * in production under any configuration.
      */
     private otpMatchesRecord(
         record: { code_hash: string },
@@ -408,9 +408,12 @@ export class AuthService {
         if (record.code_hash === sha256Hex(otp)) {
             return true;
         }
-        if (process.env.NODE_ENV !== 'production') {
-            const universal = process.env.DEV_OTP ?? '818959';
-            if (otp === universal) {
+        if (
+            process.env.NODE_ENV !== 'production' &&
+            process.env.ENABLE_DEV_OTP === 'true' &&
+            process.env.DEV_OTP
+        ) {
+            if (otp === process.env.DEV_OTP) {
                 this.logger.warn(
                     '[Auth] Universal developer OTP accepted for verification (not honoured in production).',
                 );

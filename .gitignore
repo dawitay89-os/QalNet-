@@ -13,9 +13,15 @@ out/
 .turbo/
 
 # ── Environment — NEVER commit real secrets ───────────────────────────────────
+# Ignore every .env* variant; example templates are explicitly re-included.
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+
+# ── Runtime dumps / scratch files ─────────────────────────────────────────────
+*.rdb
+dump.rdb
+temp_*
 
 # ── Logs ──────────────────────────────────────────────────────────────────────
 *.log
