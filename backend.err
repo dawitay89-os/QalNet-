@@ -1,0 +1,63 @@
+[DatabaseConfig] Connection 2 closed.
+[DatabaseConfig] Connection 3 closed.
+[31m[Nest] 25120  - [39m08/25/2026, 6:13:14 AM [31m  ERROR[39m [38;5;3m[NestApplication] [39m[31mError: listen EADDRINUSE: address already in use :::4000[39m[38;5;3m +3ms[39m
+[Bootstrap] Fatal startup error: Error: listen EADDRINUSE: address already in use :::4000
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at Server.listen (node:net:2102:7)
+    at ExpressAdapter.listen (C:\QalFainacialSystem\QalNet-\node_modules\@nestjs\platform-express\adapters\express-adapter.js:115:32)
+    at C:\QalFainacialSystem\QalNet-\node_modules\@nestjs\core\nest-application.js:190:30
+    at new Promise (<anonymous>)
+    at NestApplication.listen (C:\QalFainacialSystem\QalNet-\node_modules\@nestjs\core\nest-application.js:180:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async bootstrap (C:\QalFainacialSystem\QalNet-\apps\backend\src\main.ts:130:5) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 4000
+}
+[DatabaseConfig] Connection 2 closed.
+[DatabaseConfig] Connection 2 closed.
+[31m[Nest] 27048  - [39m08/25/2026, 6:56:27 AM [31m  ERROR[39m [38;5;3m[EqubFormatsService] [39m[31mlistPublic failed: column m.status does not exist[39m
+PostgresError: column m.status does not exist
+    at ErrorResponse (C:\QalFainacialSystem\QalNet-\node_modules\postgres\cjs\src\connection.js:815:30)
+    at handle (C:\QalFainacialSystem\QalNet-\node_modules\postgres\cjs\src\connection.js:489:6)
+    at Socket.data (C:\QalFainacialSystem\QalNet-\node_modules\postgres\cjs\src\connection.js:324:9)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)
+    at cachedError (C:\QalFainacialSystem\QalNet-\node_modules\postgres\cjs\src\query.js:170:23)
+    at new Query (C:\QalFainacialSystem\QalNet-\node_modules\postgres\cjs\src\query.js:36:24)
+    at sql (C:\QalFainacialSystem\QalNet-\node_modules\postgres\cjs\src\index.js:112:11)
+    at EqubFormatsRepository.listActiveFormats (C:\QalFainacialSystem\QalNet-\apps\backend\src\modules\equb-formats\equb-formats.repository.ts:47:19)
+[31m[Nest] 27048  - [39m08/25/2026, 6:56:27 AM [31m  ERROR[39m [38;5;3m[AllExceptionsFilter] [39m[31m[GET] /api/v1/public/equb-formats → 503 Equb catalogue temporarily unavailable — please try again.[39m
+ServiceUnavailableException: Equb catalogue temporarily unavailable — please try again.
+    at EqubFormatsService.listPublic (C:\QalFainacialSystem\QalNet-\apps\backend\src\modules\equb-formats\equb-formats.service.ts:41:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async C:\QalFainacialSystem\QalNet-\node_modules\@nestjs\core\router\router-execution-context.js:47:62
+    at async C:\QalFainacialSystem\QalNet-\node_modules\@nestjs\core\router\router-proxy.js:9:17
+[31m[Nest] 27048  - [39m08/25/2026, 6:56:28 AM [31m  ERROR[39m [38;5;3m[EqubFormatsService] [39m[31mlistPublic failed: column m.status does not exist[39m
+PostgresError: column m.status does not exist
+    at ErrorResponse (C:\QalFainacialSystem\QalNet-\node_modules\postgres\cjs\src\connection.js:815:30)
+    at handle (C:\QalFainacialSystem\QalNet-\node_modules\postgres\cjs\src\connection.js:489:6)
+    at Socket.data (C:\QalFainacialSystem\QalNet-\node_modules\postgres\cjs\src\connection.js:324:9)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)
+    at cachedError (C:\QalFainacialSystem\QalNet-\node_modules\postgres\cjs\src\query.js:170:23)
+    at new Query (C:\QalFainacialSystem\QalNet-\node_modules\postgres\cjs\src\query.js:36:24)
+    at sql (C:\QalFainacialSystem\QalNet-\node_modules\postgres\cjs\src\index.js:112:11)
+    at EqubFormatsRepository.listActiveFormats (C:\QalFainacialSystem\QalNet-\apps\backend\src\modules\equb-formats\equb-formats.repository.ts:47:19)
+[31m[Nest] 27048  - [39m08/25/2026, 6:56:28 AM [31m  ERROR[39m [38;5;3m[AllExceptionsFilter] [39m[31m[GET] /api/v1/public/equb-formats → 503 Equb catalogue temporarily unavailable — please try again.[39m
+ServiceUnavailableException: Equb catalogue temporarily unavailable — please try again.
+    at EqubFormatsService.listPublic (C:\QalFainacialSystem\QalNet-\apps\backend\src\modules\equb-formats\equb-formats.service.ts:41:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async C:\QalFainacialSystem\QalNet-\node_modules\@nestjs\core\router\router-execution-context.js:47:62
+    at async C:\QalFainacialSystem\QalNet-\node_modules\@nestjs\core\router\router-proxy.js:9:17
+[DatabaseConfig] Connection 3 closed.
+[DatabaseConfig] Connection 5 closed.

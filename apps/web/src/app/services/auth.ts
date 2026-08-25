@@ -29,7 +29,12 @@ export class JwtService {
       if (parts.length !== 3) return null;
 
       const decoded = JSON.parse(
-        Buffer.from(parts[1], 'base64').toString('utf-8')
+        decodeURIComponent(
+          atob(parts[1].replace(/-/g, '+').replace(/_/g, '/'))
+            .split('')
+            .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+            .join('')
+        )
       );
       return decoded as DecodedToken;
     } catch (error) {
@@ -68,8 +73,8 @@ export interface AuthState {
 }
 
 const STORAGE_KEYS = {
-  ACCESS_TOKEN: 'qalnet_access_token',
-  REFRESH_TOKEN: 'qalnet_refresh_token',
+  ACCESS_TOKEN: 'authToken',
+  REFRESH_TOKEN: 'refreshToken',
   USER: 'qalnet_user',
 };
 
@@ -265,7 +270,7 @@ export class EncryptionService {
    */
   static encode(data: string): string {
     try {
-      return Buffer.from(data).toString('base64');
+      return btoa(unescape(encodeURIComponent(data)));
     } catch (error) {
       console.error('Encoding failed:', error);
       return '';
@@ -274,7 +279,7 @@ export class EncryptionService {
 
   static decode(encoded: string): string {
     try {
-      return Buffer.from(encoded, 'base64').toString('utf-8');
+      return decodeURIComponent(escape(atob(encoded)));
     } catch (error) {
       console.error('Decoding failed:', error);
       return '';
