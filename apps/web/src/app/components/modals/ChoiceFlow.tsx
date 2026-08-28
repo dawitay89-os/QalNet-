@@ -106,11 +106,11 @@ export default function ChoiceFlow({
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
-              className="glass-form rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden"
+              className="glass-form rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="bg-gradient-to-r from-[#314fa0] to-[#2a4183] px-4 sm:px-8 py-4 sm:py-6 flex justify-between items-center">
+              <div className="bg-gradient-to-r from-[#314fa0] to-[#2a4183] px-4 sm:px-8 py-4 sm:py-6 flex justify-between items-center shrink-0">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-white">QalNet</h2>
                   <p className="text-xs sm:text-sm text-white/80 font-semibold mt-1">
@@ -137,7 +137,7 @@ export default function ChoiceFlow({
               </div>
 
               {/* Content */}
-              <div className="overflow-y-auto max-h-[calc(90vh-120px)] p-4 sm:p-8">
+              <div className="overflow-y-auto flex-1 min-h-0 p-4 sm:p-8">
                 <SignUpTab
                   lang={lang}
                   onSuccess={handleAuthSuccess}
@@ -162,11 +162,11 @@ export default function ChoiceFlow({
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
-              className="glass-form rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden"
+              className="glass-form rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="bg-gradient-to-r from-[#314fa0] to-[#2a4183] px-4 sm:px-8 py-4 sm:py-6 flex justify-between items-center">
+              <div className="bg-gradient-to-r from-[#314fa0] to-[#2a4183] px-4 sm:px-8 py-4 sm:py-6 flex justify-between items-center shrink-0">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-white">QalNet</h2>
                   <p className="text-xs sm:text-sm text-white/80 font-semibold mt-1">
@@ -193,7 +193,7 @@ export default function ChoiceFlow({
               </div>
 
               {/* Content */}
-              <div className="overflow-y-auto max-h-[calc(90vh-120px)] p-4 sm:p-8">
+              <div className="overflow-y-auto flex-1 min-h-0 p-4 sm:p-8">
                 <SignInTab
                   lang={lang}
                   onSuccess={handleAuthSuccess}

@@ -74,7 +74,7 @@ export default function RegisterChoiceModal({
         initial={{ scale: 0.9, y: 20 }}
         animate={{ scale: 1, y: 0 }}
         exit={{ scale: 0.9, y: 20 }}
-        className="glass-form rounded-2xl w-full max-w-2xl overflow-hidden"
+        className="glass-form rounded-2xl w-full max-w-2xl overflow-hidden max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -90,7 +90,7 @@ export default function RegisterChoiceModal({
         </div>
 
         {/* Content */}
-        <div className="p-4 sm:p-6">
+        <div className="p-4 sm:p-6 overflow-y-auto max-h-[calc(90vh-4rem)]">
           <div className="mb-4 sm:mb-6 text-center">
             <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-1">
               {lang === 'en'

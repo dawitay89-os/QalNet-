@@ -28,9 +28,9 @@ export default function EqubCategoryCard({ equb, onView }: EqubCategoryCardProps
       className="bg-white border-2 border-[#d4af37] rounded-lg p-4 hover:shadow-lg transition-all"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex items-start gap-3 flex-1">
-          <span className="text-3xl">{equb.icon}</span>
-          <div className="flex-1">
+        <div className="flex items-start gap-3 flex-1 min-w-0">
+          <span className="text-3xl shrink-0">{equb.icon}</span>
+          <div className="flex-1 min-w-0">
             <h4 className="font-black text-[#314fa0] text-sm">{equb.name}</h4>
             <p className="text-xs text-gray-600 mb-2">{equb.description}</p>
             <div className="flex gap-2 flex-wrap text-xs">

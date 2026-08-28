@@ -20,7 +20,7 @@ export default function EqubDetailModal({ equb, onClose, onJoin }: EqubDetailMod
       <motion.div
         initial={{ scale: 0.9 }}
         animate={{ scale: 1 }}
-        className="bg-white rounded-2xl p-6 max-w-2xl w-full max-h-96 overflow-y-auto"
+        className="bg-white rounded-2xl p-4 sm:p-6 max-w-2xl w-full max-h-[min(24rem,85vh)] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

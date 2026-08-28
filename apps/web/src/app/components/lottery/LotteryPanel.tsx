@@ -235,15 +235,15 @@ export const LotteryPanel: React.FC<LotteryPanelProps> = ({
             {history.items.map((d) => (
               <li
                 key={d.id}
-                className="flex items-center justify-between px-4 py-3 bg-gray-50 text-sm"
+                className="flex items-center justify-between gap-2 px-4 py-3 bg-gray-50 text-sm"
               >
-                <span className="font-bold text-gray-800">
+                <span className="font-bold text-gray-800 shrink-0">
                   Round {d.round_number}
                 </span>
-                <span className="text-gray-700">
+                <span className="text-gray-700 min-w-0 truncate">
                   🏆 {d.winner_first_name} {d.winner_last_name}
                 </span>
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-gray-400 shrink-0">
                   {new Date(d.draw_timestamp).toLocaleDateString()}
                 </span>
               </li>

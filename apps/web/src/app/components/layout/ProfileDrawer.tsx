@@ -58,7 +58,7 @@ export default function ProfileDrawer({ isOpen, onClose, language }: ProfileDraw
             exit={{ opacity: 0 }}
           />
           <motion.div
-            className="absolute right-0 top-0 h-full w-[85%] max-w-sm bg-white shadow-2xl flex flex-col"
+            className="absolute right-0 top-0 h-full w-full sm:max-w-md max-w-sm bg-white shadow-2xl flex flex-col"
             role="dialog"
             aria-label="Account menu"
             initial={{ x: '100%' }}

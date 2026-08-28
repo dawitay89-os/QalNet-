@@ -233,7 +233,7 @@ export const Withdrawal: React.FC<WithdrawalProps> = ({ balance, onSuccess, onCa
       </div>
 
       {/* Stepper */}
-      <div className="flex items-center justify-center gap-2 px-4 py-3 border-b border-gray-100 bg-gray-50">
+      <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 px-4 py-3 border-b border-gray-100 bg-gray-50">
         {['PIN', 'Method', 'Account', 'Done'].map((label, i) => {
           const idx = step === 'pin-entry' ? 0 : step === 'method-selection' ? 1 : step === 'account-entry' ? 2 : 3;
           const active = i === idx;

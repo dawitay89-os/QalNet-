@@ -317,7 +317,7 @@ export default function AdminFinancePage() {
       {tab === 'transactions' && (
         <>
           {/* Toolbar */}
-          <div className="flex flex-col xl:flex-row gap-3">
+          <div className="flex flex-col lg:flex-row gap-3">
             <div className="relative flex-1 max-w-sm">
               <svg
                 viewBox="0 0 24 24"

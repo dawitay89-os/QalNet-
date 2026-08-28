@@ -23,7 +23,7 @@ export class BidDto {
     @ApiProperty({ description: 'Equb group ID' })
     @IsUUID()
     @IsNotEmpty()
-    equb_id: string;
+    equb_id!: string;
 
     @ApiProperty({
         description:
@@ -35,5 +35,5 @@ export class BidDto {
     @IsNumber()
     @IsPositive()
     @Min(1)
-    bid_amount: number;
+    bid_amount!: number;
 }

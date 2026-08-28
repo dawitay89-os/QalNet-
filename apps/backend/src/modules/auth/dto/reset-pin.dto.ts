@@ -14,13 +14,13 @@ export class ResetPinDto {
     @ApiProperty({ description: 'Registered phone number', example: '+251911000000' })
     @IsString()
     @IsNotEmpty()
-    phone: string;
+    phone!: string;
 
     @ApiProperty({ description: '6-digit one-time code', example: '483920' })
     @IsString()
     @IsNotEmpty()
     @Matches(/^\d{6}$/, { message: 'otp must be exactly 6 digits' })
-    otp: string;
+    otp!: string;
 
     @ApiProperty({
         description: 'New PIN/password — min 8 chars, must contain a letter and a number',
@@ -32,5 +32,5 @@ export class ResetPinDto {
     @Matches(/^(?=.*[A-Za-z])(?=.*\d).+$/, {
         message: 'new_pin must contain at least one letter and one number',
     })
-    new_pin: string;
+    new_pin!: string;
 }

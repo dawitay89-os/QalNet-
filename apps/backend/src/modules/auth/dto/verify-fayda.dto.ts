@@ -14,5 +14,5 @@ export class VerifyFaydaDto {
     @IsString()
     @IsNotEmpty()
     @Matches(/^\d{16}$/, { message: 'fayda_id must be exactly 16 digits' })
-    fayda_id: string;
+    fayda_id!: string;
 }

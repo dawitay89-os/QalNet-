@@ -23,7 +23,7 @@ export class ChangePasswordDto {
     @IsString()
     @IsNotEmpty({ message: 'current_password is required' })
     @MaxLength(72)
-    current_password: string;
+    current_password!: string;
 
     @ApiProperty({
         description: 'New PIN/password — min 8 chars, must contain a letter and a number',
@@ -35,5 +35,5 @@ export class ChangePasswordDto {
     @Matches(/^(?=.*[A-Za-z])(?=.*\d).+$/, {
         message: 'new_password must contain at least one letter and one number',
     })
-    new_password: string;
+    new_password!: string;
 }

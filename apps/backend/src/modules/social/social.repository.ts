@@ -10,7 +10,7 @@
  *  - CRB blacklist flagging (Admin only)
  */
 
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { getPool, inTransaction, RlsContext } from '../../config/database.config';
 
 // ---------------------------------------------------------------------------
@@ -59,8 +59,6 @@ export interface ReconciliationTicketInput {
 
 @Injectable()
 export class SocialRepository {
-    private readonly logger = new Logger(SocialRepository.name);
-
     // ── Proposals ──────────────────────────────────────────────────────────────
 
     async createProposal(

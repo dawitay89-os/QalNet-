@@ -214,16 +214,16 @@ export const AuctionPanel: React.FC<AuctionPanelProps> = ({
               return (
                 <li
                   key={b.id}
-                  className={`flex items-center justify-between px-4 py-3 text-sm ${
+                  className={`flex items-center justify-between gap-2 px-4 py-3 text-sm ${
                     b.status === 'winning' ? 'bg-emerald-50' : 'bg-gray-50'
                   } ${mine ? 'ring-1 ring-[#314fa0]' : ''}`}
                 >
-                  <span className="font-bold text-gray-800">
+                  <span className="font-bold text-gray-800 min-w-0 truncate">
                     {mine ? '⭐ ' : ''}
                     {b.first_name} {b.last_name}
                     {b.status === 'winning' && ' 🏆'}
                   </span>
-                  <span className="text-gray-700">
+                  <span className="text-gray-700 shrink-0">
                     ETB {Number(b.bid_amount).toLocaleString()}
                     <span className="text-gray-400 text-xs ml-2">
                       → {Number(b.potential_payout).toLocaleString()} payout

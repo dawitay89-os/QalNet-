@@ -41,7 +41,7 @@ import { RlsContext } from '../../config/database.config';
 class ReviewPayoutDto {
     @IsString()
     @IsNotEmpty()
-    reason: string;
+    reason!: string;
 }
 
 @ApiTags('Payouts')

@@ -71,7 +71,7 @@ export default function ProfilePhotoModal({ open, currentPhoto, onClose, onSave 
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60" onClick={handleClose} aria-hidden="true" />
 
-      <div className="relative w-full max-w-sm bg-card rounded-card border border-slate-200 shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-sm bg-card rounded-card border border-slate-200 shadow-2xl overflow-y-auto max-h-[90vh]">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
           <h2 className="text-lg font-black text-slate-900">Profile Photo</h2>
           <button

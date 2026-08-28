@@ -36,6 +36,7 @@ import { ChangePasswordDto } from './dto/change-password.dto';
 import { TwoFactorCodeDto, TwoFactorLoginDto } from './dto/two-factor.dto';
 import { VaultConfig } from '../../config/vault.config';
 import { SmsService } from '../sms/sms.service';
+import { FaydaService } from '../fayda/fayda.service';
 
 // ---------------------------------------------------------------------------
 // Argon2id parameters — from spec §1.3
@@ -54,10 +55,19 @@ const ARGON2_OPTIONS: argon2.HashOptions & { raw: false } = {
 
 // The platform owner (database owner) registers through the SAME signup form
 // as every member. At registration the system classifies the account by
-// matching the phone/email against the owner's credentials: a match becomes
-// a website admin (admin console + dashboard), anything else becomes a member.
-const PLATFORM_ADMIN_PHONE = process.env.PLATFORM_ADMIN_PHONE || '+251904556677';
-const PLATFORM_ADMIN_EMAIL = process.env.PLATFORM_ADMIN_EMAIL || 'danel@qalnet.com';
+// Admin credentials: MUST be set via environment variables.
+// No hardcoded fallback — undefined environment variables will throw at startup
+// to prevent accidental privilege escalation via hardcoded credentials.
+const PLATFORM_ADMIN_PHONE = process.env.PLATFORM_ADMIN_PHONE;
+const PLATFORM_ADMIN_EMAIL = process.env.PLATFORM_ADMIN_EMAIL?.toLowerCase();
+
+// Validate at module load time
+if (!PLATFORM_ADMIN_PHONE || !PLATFORM_ADMIN_EMAIL) {
+    throw new Error(
+        'PLATFORM_ADMIN_PHONE and PLATFORM_ADMIN_EMAIL environment variables are required. ' +
+        'Set these in .env or your deployment platform to configure the first admin account.'
+    );
+}
 
 // PIN lockout policy: after 3 consecutive wrong PINs the account is locked
 // for 10 minutes. When the lock expires the counter resets and the user gets
@@ -126,6 +136,7 @@ export class AuthService {
         private readonly authRepository: AuthRepository,
         private readonly jwtService: JwtService,
         private readonly smsService: SmsService,
+        private readonly faydaService?: FaydaService,  // Optional for backwards compatibility
     ) { }
 
     // ── Register ─────────────────────────────────────────────────────────────
@@ -581,23 +592,32 @@ export class AuthService {
      */
     async verifyFayda(faydaId: string): Promise<{ verified: boolean; name?: string }> {
         try {
+            // First, check if already registered
             const existing = await this.authRepository.findUserByFaydaHash(sha256Hex(faydaId));
             if (existing) {
                 return { verified: false };
             }
-            return { verified: true };
+
+            // Verify with Fayda service
+            if (!this.faydaService) {
+                // Fallback if service not injected (legacy)
+                return { verified: true };
+            }
+
+            const result = await this.faydaService.verifyFaydaId(faydaId);
+            return result;
         } catch (err) {
             const msg = err instanceof Error ? err.message : String(err);
             this.logger.error(`verifyFayda failed: ${msg}`);
 
-            // Column-not-found means migration 008/009 hasn't been applied yet.
-            // Return verified: true so signup can proceed — the registration
-            // endpoint will enforce uniqueness on the actual insert.
+            // Column-not-found means migration hasn't been applied yet.
             if (msg.includes('column') && msg.includes('does not exist')) {
-                this.logger.warn('Fayda verification degraded: migration 008/009 not applied. Returning verified: true as fallback.');
+                this.logger.warn('Fayda verification degraded: migration not applied. Returning verified: true as fallback.');
                 return { verified: true };
             }
-            throw err;
+            
+            // Don't throw - let signup fail at registration if there's a real issue
+            return { verified: false };
         }
     }
 

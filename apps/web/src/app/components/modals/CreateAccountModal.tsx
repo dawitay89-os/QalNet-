@@ -191,13 +191,13 @@ export default function CreateAccountModal({
             initial={{ scale: 0.9, y: 20 }}
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.9, y: 20 }}
-            className="glass-form rounded-2xl max-w-2xl w-full"
+            className="glass-form rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#314fa0] to-[#d4af37] px-8 py-6 flex justify-between items-center rounded-t-2xl">
+            <div className="bg-gradient-to-r from-[#314fa0] to-[#d4af37] px-4 sm:px-8 py-4 sm:py-6 flex justify-between items-center rounded-t-2xl">
               <div>
-                <h2 className="text-2xl font-black text-white">
+                <h2 className="text-xl sm:text-2xl font-black text-white">
                   {step === 'account' ? '🏦 Create Account' : '✅ Verify OTP'}
                 </h2>
                 <p className="text-sm text-white/80 font-semibold mt-1">
@@ -215,7 +215,7 @@ export default function CreateAccountModal({
             </div>
 
             {/* Content */}
-            <div className="p-8 space-y-4">
+            <div className="p-4 sm:p-8 space-y-4">
               {step === 'account' ? (
                 <>
                   <p className="text-sm text-gray-600 mb-4">

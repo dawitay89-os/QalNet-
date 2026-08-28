@@ -16,7 +16,7 @@
  *   DELETE /api/v1/admin/equb-formats/:id
  */
 
-import { BadRequestException, Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, UseGuards, Logger } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, UseGuards } from '@nestjs/common';
 import { EqubFormatsService } from './equb-formats.service';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../common/guards/roles.guard';
@@ -42,8 +42,6 @@ function isJoinBody(value: unknown): value is JoinBody {
 
 @Controller('api/v1')
 export class EqubFormatsController {
-    private readonly logger = new Logger(EqubFormatsController.name);
-
     constructor(private readonly formatsService: EqubFormatsService) {}
 
     // ── Public catalogue ──────────────────────────────────────────────────────

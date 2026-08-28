@@ -17,5 +17,5 @@ export class UpdateKycDto {
     @IsIn(['verified', 'rejected'], {
         message: 'status must be verified or rejected',
     })
-    status: 'verified' | 'rejected';
+    status!: 'verified' | 'rejected';
 }

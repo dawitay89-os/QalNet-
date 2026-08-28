@@ -70,10 +70,10 @@ export default function HowItWorks({ title, steps }: HowItWorksProps) {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-black text-[#ce1126] mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#ce1126] mb-4">
             🔄 {title}
           </h2>
-          <p className="text-xl text-[#5a5a5a]">
+          <p className="text-base sm:text-lg md:text-xl text-[#5a5a5a]">
             Simple steps to start saving together
           </p>
         </motion.div>
@@ -84,7 +84,7 @@ export default function HowItWorks({ title, steps }: HowItWorksProps) {
           className="relative"
         >
           {/* Desktop Layout - Horizontal */}
-          <div className="hidden md:grid grid-cols-4 gap-6 items-center">
+          <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-center">
             {steps.map((step, idx) => (
               <div key={idx} className="relative">
                 {/* Step Card */}
@@ -131,7 +131,7 @@ export default function HowItWorks({ title, steps }: HowItWorksProps) {
                     style={{ transformOrigin: 'left' }}
                   >
                     {/* Arrow head */}
-                    <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-0 h-0 border-l-4 border-t-3 border-b-3 border-l-[#d4af37] border-t-transparent border-b-transparent"></div>
+                    <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-0 h-0 border-l-4 border-t-4 border-b-4 border-l-[#d4af37] border-t-transparent border-b-transparent"></div>
                   </motion.div>
                 )}
               </div>

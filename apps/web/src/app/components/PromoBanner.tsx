@@ -69,10 +69,10 @@ export default function PromoBanner({
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-black text-white mb-6 drop-shadow-lg">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-6 drop-shadow-lg">
               {title}
             </h2>
-            <p className="text-xl text-white/90 mb-8 drop-shadow-md font-semibold">
+            <p className="text-base sm:text-lg md:text-xl text-white/90 mb-8 drop-shadow-md font-semibold">
               {subtitle}
             </p>
 
@@ -116,7 +116,7 @@ export default function PromoBanner({
 
           {/* Right Visual */}
           <motion.div
-            className="relative h-96"
+            className="relative h-64 md:h-80 lg:h-96"
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}

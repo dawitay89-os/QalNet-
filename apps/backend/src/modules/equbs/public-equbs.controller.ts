@@ -24,9 +24,11 @@ export class PublicEqubsController {
         @Query('limit') limit?: string,
         @Query('offset') offset?: string,
     ) {
+        const parsedLimit = parseInt(limit ?? '', 10);
+        const parsedOffset = parseInt(offset ?? '', 10);
         return this.equbsService.findAvailable(
-            parseInt(limit ?? '', 10),
-            parseInt(offset ?? '', 10),
+            Number.isFinite(parsedLimit) ? parsedLimit : undefined,
+            Number.isFinite(parsedOffset) ? parsedOffset : undefined,
         );
     }
 }

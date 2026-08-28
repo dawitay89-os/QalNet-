@@ -6,6 +6,7 @@ import {
 } from './equbs.repository';
 import { RlsContext } from '../../config/database.config';
 import { NotificationsRepository } from '../notifications/notifications.repository';
+import * as Constants from '../../common/constants/business.constants';
 
 @Injectable()
 export class EqubsService {
@@ -74,28 +75,52 @@ export class EqubsService {
         }
 
         const name = typeof data.name === 'string' ? data.name.trim() : '';
-        if (name.length === 0) {
-            throw new BadRequestException('Equb name is required');
+        if (name.length === 0 || name.length > 255) {
+            throw new BadRequestException('Equb name is required and must be under 255 characters');
         }
 
         const contribution = Number(data.contribution_amount ?? data.contributionSize);
         const totalRounds = Number(data.total_rounds ?? data.totalRounds);
         const cycleDays = Number(data.cycle_days ?? data.cycleDays);
 
-        if (!Number.isFinite(contribution) || contribution <= 0) {
-            throw new BadRequestException('contribution_amount must be a positive number');
+        // Validate contribution amount
+        if (!Number.isFinite(contribution) || contribution < Constants.MIN_CONTRIBUTION_AMOUNT) {
+            throw new BadRequestException(`contribution_amount must be at least ${Constants.MIN_CONTRIBUTION_AMOUNT}`);
         }
-        if (!Number.isFinite(totalRounds) || totalRounds <= 0) {
-            throw new BadRequestException('total_rounds must be a positive integer');
+        if (contribution > Constants.MAX_CONTRIBUTION_AMOUNT) {
+            throw new BadRequestException(`contribution_amount cannot exceed ${Constants.MAX_CONTRIBUTION_AMOUNT}`);
         }
-        if (!Number.isFinite(cycleDays) || cycleDays < 1) {
-            throw new BadRequestException('cycle_days must be at least 1');
+
+        // Validate total rounds
+        if (!Number.isFinite(totalRounds) || totalRounds < Constants.MIN_TOTAL_ROUNDS) {
+            throw new BadRequestException(`total_rounds must be at least ${Constants.MIN_TOTAL_ROUNDS}`);
+        }
+        if (totalRounds > Constants.MAX_TOTAL_ROUNDS) {
+            throw new BadRequestException(`total_rounds cannot exceed ${Constants.MAX_TOTAL_ROUNDS}`);
+        }
+
+        // Validate cycle days
+        if (!Number.isFinite(cycleDays) || cycleDays < Constants.MIN_CYCLE_DAYS) {
+            throw new BadRequestException(`cycle_days must be at least ${Constants.MIN_CYCLE_DAYS}`);
+        }
+        if (cycleDays > Constants.MAX_CYCLE_DAYS) {
+            throw new BadRequestException(`cycle_days cannot exceed ${Constants.MAX_CYCLE_DAYS}`);
+        }
+
+        // Validate overall duration
+        const totalDurationDays = cycleDays * Math.floor(totalRounds);
+        if (totalDurationDays > Constants.MAX_EQUB_DURATION_DAYS) {
+            throw new BadRequestException(
+                `Equb duration (${totalDurationDays} days) exceeds maximum allowed (${Constants.MAX_EQUB_DURATION_DAYS} days)`
+            );
         }
 
         return {
             name,
-            description: typeof data.description === 'string' ? data.description : undefined,
-            total_amount: contribution * totalRounds,
+            description: typeof data.description === 'string' && data.description.trim().length > 0
+                ? data.description.trim()
+                : undefined,
+            total_amount: contribution * Math.floor(totalRounds),
             contribution_amount: contribution,
             cycle_days: cycleDays,
             total_rounds: Math.floor(totalRounds),

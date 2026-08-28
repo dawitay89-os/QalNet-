@@ -20,5 +20,5 @@ export class AdminResetPinDto {
     @Matches(/^(?=.*[A-Za-z])(?=.*\d).+$/, {
         message: 'new_pin must contain at least one letter and one number',
     })
-    new_pin: string;
+    new_pin!: string;
 }

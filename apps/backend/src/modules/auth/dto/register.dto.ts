@@ -26,12 +26,12 @@ export class RegisterDto {
     @Matches(/^\+251[79]\d{8}$/, {
         message: 'phone must be a valid Ethiopian number in E.164 format (+251...)',
     })
-    phone: string;
+    phone!: string;
 
     @ApiProperty({ example: 'user@qalnet.et' })
     @IsEmail({}, { message: 'email must be a valid email address' })
     @MaxLength(255)
-    email: string;
+    email!: string;
 
     @ApiProperty({
         description: 'Password — min 8 chars, must contain a number and a letter',
@@ -43,26 +43,26 @@ export class RegisterDto {
     @Matches(/^(?=.*[A-Za-z])(?=.*\d).+$/, {
         message: 'password must contain at least one letter and one number',
     })
-    password: string;
+    password!: string;
 
     @ApiProperty({ example: 'Dawit' })
     @IsString()
     @IsNotEmpty()
     @MaxLength(100)
-    first_name: string;
+    first_name!: string;
 
     @ApiProperty({ example: 'Alemayehu' })
     @IsString()
     @IsNotEmpty()
     @MaxLength(100)
-    last_name: string;
+    last_name!: string;
 
     @ApiProperty({ example: '1234567890123456' })
     @IsString()
     @IsNotEmpty()
     @MaxLength(16)
     @MinLength(16)
-    fayda_id: string;
+    fayda_id!: string;
 
     @ApiPropertyOptional({ example: '@dawit_eth' })
     @IsOptional()

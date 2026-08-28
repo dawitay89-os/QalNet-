@@ -26,16 +26,16 @@ export class CheckoutDto {
     @ApiProperty({ description: 'The Equb group ID to pay into' })
     @IsUUID()
     @IsNotEmpty()
-    equb_id: string;
+    equb_id!: string;
 
     @ApiProperty({ description: 'The round number this payment is for' })
     @IsNumber()
     @IsPositive()
-    round_number: number;
+    round_number!: number;
 
     @ApiProperty({ enum: PaymentMethod, example: PaymentMethod.WALLET })
     @IsEnum(PaymentMethod)
-    payment_method: PaymentMethod;
+    payment_method!: PaymentMethod;
 
     @ApiPropertyOptional({
         description: 'Callback URL for Chapa/Telebirr redirect after payment',

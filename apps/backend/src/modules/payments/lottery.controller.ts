@@ -47,7 +47,7 @@ export class LotteryController {
     @ApiResponse({ status: 200, description: 'Draw history returned.' })
     @ApiResponse({ status: 404, description: 'Equb not found.' })
     async listDraws(
-        @CurrentUser() user: JwtPayload,
+        @CurrentUser() _user: JwtPayload,
         @Param('id') equbId: string,
     ) {
         return this.paymentsService.listLotteryDraws(equbId);

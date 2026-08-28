@@ -193,7 +193,7 @@ function FeaturesContent() {
                 ))}
               </ul>
             </div>
-            <div className="bg-gradient-to-br from-emerald-100 to-teal-100 rounded-lg h-96 flex items-center justify-center">
+            <div className="bg-gradient-to-br from-emerald-100 to-teal-100 rounded-lg h-48 sm:h-64 lg:h-96 flex items-center justify-center">
               <div className="text-center">
                 <div className="text-6xl mb-4">📱</div>
                 <p className="text-gray-700 font-semibold">Offline-First Architecture</p>

@@ -12,10 +12,10 @@ export class DepositDto {
     @ApiProperty({ description: 'Amount to deposit into the wallet, in ETB' })
     @IsNumber()
     @IsPositive()
-    amount: number;
+    amount!: number;
 
     @ApiProperty({ description: 'Account PIN used to authorize the deposit' })
     @IsString()
     @MinLength(4)
-    pin: string;
+    pin!: string;
 }

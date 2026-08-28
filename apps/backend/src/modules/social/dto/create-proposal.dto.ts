@@ -25,7 +25,7 @@ export class CreateProposalDto {
     @IsNotEmpty()
     @MinLength(5)
     @MaxLength(150)
-    title: string;
+    title!: string;
 
     @ApiProperty({
         description: 'Full description of what the funds will be used for',
@@ -34,7 +34,7 @@ export class CreateProposalDto {
     @IsString()
     @IsNotEmpty()
     @MinLength(20)
-    description: string;
+    description!: string;
 
     @ApiProperty({
         description: 'Requested budget in ETB',
@@ -42,5 +42,5 @@ export class CreateProposalDto {
     })
     @IsNumber()
     @IsPositive()
-    budget: number;
+    budget!: number;
 }

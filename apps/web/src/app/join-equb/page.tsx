@@ -244,7 +244,7 @@ export default function JoinEqubPage() {
               </div>
             </div>
 
-            <div className="mt-3 flex items-center gap-2 text-xs text-gray-500">
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-gray-500">
               <span className="font-semibold">{tl(lang, 'Sort by:', 'ደርድር:', 'Filannoo:')}</span>
               {sortOptions.map((opt) => (
                 <button

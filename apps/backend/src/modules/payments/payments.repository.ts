@@ -8,7 +8,6 @@
 
 import {
     Injectable,
-    Logger,
 } from '@nestjs/common';
 import { getPool, inTransaction, RlsContext } from '../../config/database.config';
 
@@ -157,8 +156,6 @@ export interface BidRecord {
 
 @Injectable()
 export class PaymentsRepository {
-    private readonly logger = new Logger(PaymentsRepository.name);
-
     // ── Fee Config ─────────────────────────────────────────────────────────
 
     /**

@@ -51,10 +51,10 @@ export default function PromoFeatures({ features, title, subtitle }: PromoFeatur
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-black text-[#ce1126] mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#ce1126] mb-4">
             🎁 {title}
           </h2>
-          <p className="text-xl text-[#5a5a5a]">{subtitle}</p>
+          <p className="text-base sm:text-lg md:text-xl text-[#5a5a5a]">{subtitle}</p>
         </motion.div>
 
         {/* Features Grid */}

@@ -73,28 +73,6 @@ async function rewriteUrlForDnsBypass(url: string): Promise<string> {
     }
 }
 
-/**
- * Returns SSL options appropriate for the connection.
- * For Neon: { rejectUnauthorized: false } plus servername for TLS SNI.
- * For localhost: false (no SSL).
- */
-function buildSslOptions(url: string): false | Record<string, unknown> {
-    if (/^postgres(ql)?:\/\/[^@/]*@(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(url)) {
-        return false;
-    }
-    try {
-        const parsed = new URL(url);
-        const servername = parsed.searchParams.get('host') ?? parsed.hostname;
-        // Clean up: remove 'host' param so it's not passed to the Postgres driver
-        parsed.searchParams.delete('host');
-        // Write the cleaned URL back (only matters if this were to be used again,
-        // but we return the options object for the pool)
-        return { rejectUnauthorized: false, servername };
-    } catch {
-        return { rejectUnauthorized: false };
-    }
-}
-
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------

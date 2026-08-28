@@ -339,7 +339,7 @@ export default function AdminEqubFormatsPage() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-admin-muted mb-1.5">Cadence</label>
                 <select
@@ -367,7 +367,7 @@ export default function AdminEqubFormatsPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-admin-muted mb-1.5">Contribution (ETB)</label>
                 <input

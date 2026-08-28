@@ -89,7 +89,7 @@ export default function EqubSelectionStep({ onSelect, selected }: EqubSelectionS
         </div>
 
         {/* Equb List */}
-        <div className="space-y-3 max-h-[28rem] overflow-y-auto pr-1">
+        <div className="space-y-3 max-h-[calc(100vh-20rem)] sm:max-h-[28rem] overflow-y-auto pr-1">
           {filteredEqubs.length === 0 ? (
             <div className="text-center py-8 text-gray-500">
               <p className="font-bold">No groups found</p>

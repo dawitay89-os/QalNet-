@@ -97,22 +97,8 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
         });
       }
     } else if (field === 'fayda') {
-      const hasInvalidChars = /[^0-9]/.test(value);
-
-      if (hasInvalidChars) {
-        setErrors((prev) => ({
-          ...prev,
-          [field]: 'This field should contain only numbers'
-        }));
-      } else {
-        setErrors((prev) => {
-          const newErrors = { ...prev };
-          delete newErrors[field];
-          return newErrors;
-        });
-      }
-
-      value = value.slice(0, 16);
+      // Only allow digits, max 16
+      value = value.replace(/[^0-9]/g, '').slice(0, 16);
       setFayda((prev) => ({ ...prev, verified: false }));
     } else if (field === 'otp') {
       const hasInvalidChars = /[^0-9]/.test(value);
@@ -202,13 +188,22 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
 
   const validateStep3 = () => {
     const newErrors: Record<string, string> = {};
-    if (!formData.fayda.trim()) {
-      newErrors.fayda = 'Fayda number required';
-    } else if (formData.fayda.length !== 16) {
-      newErrors.fayda = 'Fayda must be exactly 16 digits';
-    } else if (!/^\d+$/.test(formData.fayda)) {
-      newErrors.fayda = 'Fayda must contain only digits';
+    
+    if (!formData.fayda || !formData.fayda.trim()) {
+      newErrors.fayda = 'Fayda number is required (16 digits)';
+    } else if (!/^\d{16}$/.test(formData.fayda)) {
+      // Check for exactly 16 digits, no other characters
+      if (formData.fayda.length < 16) {
+        newErrors.fayda = `Fayda must be 16 digits (you entered ${formData.fayda.length})`;
+      } else if (formData.fayda.length > 16) {
+        newErrors.fayda = `Fayda must be 16 digits (you entered ${formData.fayda.length})`;
+      } else if (!/^\d+$/.test(formData.fayda)) {
+        newErrors.fayda = 'Fayda must contain only numbers (0-9)';
+      } else {
+        newErrors.fayda = 'Fayda format is invalid';
+      }
     }
+    
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -251,12 +246,20 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
       }
       setFayda((prev) => ({ ...prev, verified: true, loading: false }));
 
-      // Send an OTP to the phone so the next step can verify it.
+      // Send OTP to the phone
       setOtp((prev) => ({ ...prev, sending: true }));
       try {
-        await authAPI.sendOtp(formData.phoneNumber);
+        const otpResponse = await authAPI.sendOtp(formData.phoneNumber);
         setOtp({ sent: true, sending: false, verifying: false });
         setErrors({});
+        
+        // If backend returned dev_otp (testing mode), show it to user
+        if (otpResponse.dev_otp) {
+          console.log('[Dev Mode] OTP code:', otpResponse.dev_otp);
+          // Show in a visible way for testing
+          setFormData((prev) => ({ ...prev, otp: otpResponse.dev_otp || '' }));
+        }
+        
         setStep(4);
       } catch (sendError) {
         const message = sendError instanceof Error ? sendError.message : 'Failed to send OTP';
@@ -592,14 +595,32 @@ export default function SignUpTab({ lang = defaultLanguage, onSuccess, onError }
             </p>
           </div>
 
-          {/* Temporary universal dev OTP — shown until government SMS approval */}
-          <div className="bg-amber-50/70 border border-amber-300 rounded-lg p-3">
-            <p className="text-xs text-amber-900 font-semibold">
-              {lang === 'en'
-                ? '🟡 Testing only: enter code 818959 for any phone number (valid until SMS delivery is approved).'
-                : '🟡 ለሙከራ ብቻ፡ የ SMS ፍቃድ እስኪገኝ ድረስ ለማንኛውም የስልክ ቁጥር ኮድ 818959 ያስገቡ።'}
-            </p>
-          </div>
+          {/* Development OTP Code Display */}
+          {formData.otp && (
+            <div className="bg-green-50 border border-green-300 rounded-lg p-4">
+              <p className="text-sm font-bold text-green-900">
+                ✅ {lang === 'en' ? 'OTP Code (Testing):' : 'OTP ኮድ (ሙከራ):'}
+              </p>
+              <p className="text-2xl font-mono font-black text-green-700 mt-2 tracking-widest">
+                {formData.otp}
+              </p>
+              <p className="text-xs text-green-800 mt-2">
+                {lang === 'en'
+                  ? 'Code has been auto-filled for testing. In production, you\'ll receive this via SMS.'
+                  : 'ኮድ ለሙከራ በራስ-ሰር ተሞልቷል። በምርት፣ ይህን በSMS ትቀበላላችሁ።'}
+              </p>
+            </div>
+          )}
+
+          {!formData.otp && (
+            <div className="bg-amber-50/70 border border-amber-300 rounded-lg p-3">
+              <p className="text-xs text-amber-900 font-semibold">
+                {lang === 'en'
+                  ? '🟡 Testing mode: If SMS credentials not configured, check your email or backend logs for the 6-digit code.'
+                  : '🟡 የሙከራ ሁኔታ: SMS ምስክር ወታወር ከላይ ኢሜል ወይም backend ምዝግብ ውስጥ 6-ዲጂት ኮድ ይመልከቱ።'}
+              </p>
+            </div>
+          )}
 
           <FormInput
             label={lang === 'en' ? '🔢 Verification Code' : '🔢 ማረጋገጫ ኮድ'}

@@ -1,0 +1,1 @@
+cmd /c "cd C:\QalFainacialSystem\QalNet-\apps\backend && npx nest start"

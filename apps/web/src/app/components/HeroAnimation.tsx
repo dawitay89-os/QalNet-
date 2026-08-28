@@ -111,7 +111,7 @@ export default function HeroAnimation({
             animate={{ rotate: [0, 10, -10, 0] }}
             transition={{ duration: 3, repeat: Infinity }}
           >
-            <div className="text-7xl drop-shadow-lg">🇪🇹</div>
+            <div className="text-5xl sm:text-6xl md:text-7xl drop-shadow-lg">🇪🇹</div>
           </motion.div>
 
           {/* Main Headline */}
@@ -124,7 +124,7 @@ export default function HeroAnimation({
 
           {/* Subtitle */}
           <motion.p
-            className="text-2xl text-white mb-4 font-bold drop-shadow-md"
+            className="text-lg sm:text-xl md:text-2xl text-white mb-4 font-bold drop-shadow-md"
             variants={itemVariants}
           >
             {heroSubtitle}

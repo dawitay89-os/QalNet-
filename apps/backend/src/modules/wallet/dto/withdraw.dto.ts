@@ -21,12 +21,12 @@ export class WithdrawDto {
     @ApiProperty({ description: 'Amount to withdraw from the wallet, in ETB' })
     @IsNumber()
     @IsPositive()
-    amount: number;
+    amount!: number;
 
     @ApiProperty({ description: 'Account PIN used to authorize the withdrawal' })
     @IsString()
     @MinLength(4)
-    pin: string;
+    pin!: string;
 
     @ApiPropertyOptional({
         description:

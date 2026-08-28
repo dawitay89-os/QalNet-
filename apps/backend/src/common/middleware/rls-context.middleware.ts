@@ -21,7 +21,7 @@ import { Request, Response, NextFunction } from 'express';
 export class RlsContextMiddleware implements NestMiddleware {
     private readonly logger = new Logger(RlsContextMiddleware.name);
 
-    use(req: Request & { rlsUserId?: string; rlsUserRole?: string }, res: Response, next: NextFunction): void {
+    use(req: Request & { rlsUserId?: string; rlsUserRole?: string }, _res: Response, next: NextFunction): void {
         const authHeader = req.headers['authorization'];
 
         if (authHeader?.startsWith('Bearer ')) {

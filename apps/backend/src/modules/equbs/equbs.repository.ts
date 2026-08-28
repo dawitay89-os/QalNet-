@@ -107,8 +107,8 @@ export class EqubsRepository {
 
     async findAll(limit = 100, offset = 0): Promise<any[]> {
         const sql = getPool();
-        const safeLimit = clampPaging(limit, 1, 200);
-        const safeOffset = clampPaging(offset, 0, Number.MAX_SAFE_INTEGER);
+        const safeLimit = clampPaging(Number.isFinite(limit) ? limit : 100, 1, 200);
+        const safeOffset = clampPaging(Number.isFinite(offset) ? offset : 0, 0, Number.MAX_SAFE_INTEGER);
         return sql`
             SELECT
                 e.id, e.host_id, e.name, e.description, e.telegram_group_id,
@@ -140,8 +140,8 @@ export class EqubsRepository {
      */
     async findAvailable(limit = 100, offset = 0): Promise<any[]> {
         const sql = getPool();
-        const safeLimit = clampPaging(limit, 1, 200);
-        const safeOffset = clampPaging(offset, 0, Number.MAX_SAFE_INTEGER);
+        const safeLimit = clampPaging(Number.isFinite(limit) ? limit : 100, 1, 200);
+        const safeOffset = clampPaging(Number.isFinite(offset) ? offset : 0, 0, Number.MAX_SAFE_INTEGER);
         return sql`
             SELECT
                 e.id, e.host_id, e.name, e.description, e.telegram_group_id,
@@ -203,8 +203,8 @@ export class EqubsRepository {
      */
     async findMine(userId: string, limit = 100, offset = 0): Promise<any[]> {
         const sql = getPool();
-        const safeLimit = clampPaging(limit, 1, 200);
-        const safeOffset = clampPaging(offset, 0, Number.MAX_SAFE_INTEGER);
+        const safeLimit = clampPaging(Number.isFinite(limit) ? limit : 100, 1, 200);
+        const safeOffset = clampPaging(Number.isFinite(offset) ? offset : 0, 0, Number.MAX_SAFE_INTEGER);
         return sql`
             SELECT
                 e.id, e.host_id, e.name, e.description, e.telegram_group_id,

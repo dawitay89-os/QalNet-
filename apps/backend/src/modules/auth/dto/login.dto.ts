@@ -20,12 +20,12 @@ export class LoginDto {
     })
     @IsString()
     @IsNotEmpty()
-    identifier: string;
+    identifier!: string;
 
     @ApiProperty({ example: 'Secure123!' })
     @IsString()
     @IsNotEmpty()
     @MinLength(8)
     @MaxLength(72)
-    password: string;
+    password!: string;
 }

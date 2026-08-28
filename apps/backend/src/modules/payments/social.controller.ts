@@ -41,18 +41,18 @@ import { getPool } from '../../config/database.config';
 class MultisigApprovalDto {
     @ApiProperty({ description: 'Digital approval signature (base64 encoded)' })
     @IsNotEmpty()
-    signature: string;
+    signature!: string;
 }
 
 class SellSlotDto {
     @ApiProperty({ description: 'Equb group ID' })
     @IsUUID()
-    equb_id: string;
+    equb_id!: string;
 
     @ApiProperty({ description: 'Round number whose payout slot is being listed' })
     @IsNumber()
     @IsPositive()
-    round_number: number;
+    round_number!: number;
 
     @ApiProperty({
         description: 'Asking price premium in ETB',
@@ -60,7 +60,7 @@ class SellSlotDto {
     })
     @IsNumber()
     @Min(0)
-    premium_asking_price: number;
+    premium_asking_price!: number;
 }
 
 // ---------------------------------------------------------------------------

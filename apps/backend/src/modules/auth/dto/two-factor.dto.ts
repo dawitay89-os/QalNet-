@@ -20,7 +20,7 @@ export class TwoFactorCodeDto {
     @MinLength(6, { message: 'code must be at least 6 characters' })
     @MaxLength(20, { message: 'code must not exceed 20 characters' })
     @Matches(/^[A-Za-z0-9-]+$/, { message: 'code contains invalid characters' })
-    code: string;
+    code!: string;
 }
 
 export class TwoFactorLoginDto {
@@ -29,7 +29,7 @@ export class TwoFactorLoginDto {
     })
     @IsString()
     @IsNotEmpty({ message: 'mfa_token is required' })
-    mfa_token: string;
+    mfa_token!: string;
 
     @ApiProperty({
         description: '6-digit TOTP code or an XXXX-XXXX backup code',
@@ -40,5 +40,5 @@ export class TwoFactorLoginDto {
     @MinLength(6, { message: 'code must be at least 6 characters' })
     @MaxLength(20, { message: 'code must not exceed 20 characters' })
     @Matches(/^[A-Za-z0-9-]+$/, { message: 'code contains invalid characters' })
-    code: string;
+    code!: string;
 }

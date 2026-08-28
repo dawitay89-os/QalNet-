@@ -402,21 +402,21 @@ export default function EqubFormatDetailPage() {
 
       {/* Toast */}
       {toast && (
-        <div className="fixed bottom-6 right-6 z-[70] animate-[eth-slide-up_0.3s_ease-out]">
-          <div className={`flex items-center gap-3 px-5 py-3.5 rounded-xl shadow-2xl text-sm font-semibold ${
+        <div className="fixed bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-[70] animate-[eth-slide-up_0.3s_ease-out]">
+          <div className={`flex items-start gap-3 px-5 py-3.5 rounded-xl shadow-2xl text-sm font-semibold max-w-full sm:max-w-sm ${
             toast.type === 'success' ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'
           }`}>
             {toast.type === 'success' ? (
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+              <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             ) : (
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+              <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
               </svg>
             )}
-            {toast.message}
-            <button onClick={() => setToast(null)} className="ml-2 p-0.5 hover:bg-white/20 rounded">
+            <span className="min-w-0 flex-1 break-words">{toast.message}</span>
+            <button onClick={() => setToast(null)} className="ml-2 p-0.5 hover:bg-white/20 rounded shrink-0">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>

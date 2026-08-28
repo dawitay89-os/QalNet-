@@ -19,5 +19,5 @@ export class SendOtpDto {
     @Matches(/^\+251[79]\d{8}$/, {
         message: 'phone must be a valid Ethiopian number in E.164 format (+251...)',
     })
-    phone: string;
+    phone!: string;
 }

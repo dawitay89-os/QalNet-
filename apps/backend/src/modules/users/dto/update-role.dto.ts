@@ -18,5 +18,5 @@ export class UpdateRoleDto {
     @IsIn(['participant', 'host', 'admin'], {
         message: 'role must be participant, host, or admin',
     })
-    role: 'participant' | 'host' | 'admin';
+    role!: 'participant' | 'host' | 'admin';
 }

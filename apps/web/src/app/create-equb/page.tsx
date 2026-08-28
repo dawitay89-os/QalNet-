@@ -295,7 +295,7 @@ export default function CreateEqubPage() {
                   {Number(form.contribution_amount) > 0 && Number(form.total_rounds) > 0 && (
                     <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
                       <p className="text-xs font-bold text-gray-600 mb-2">Preview</p>
-                      <div className="grid grid-cols-3 gap-3 text-center">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
                         <div>
                           <p className="text-lg font-black text-[#314fa0]">ETB {formatETB(totalPot)}</p>
                           <p className="text-[10px] text-gray-500">Total Payout</p>

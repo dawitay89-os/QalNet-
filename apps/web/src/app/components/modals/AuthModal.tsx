@@ -85,7 +85,7 @@ export default function AuthModal({
             initial={{ scale: 0.9, y: 20 }}
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.9, y: 20 }}
-            className="glass-form rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden"
+            className="glass-form rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -123,7 +123,7 @@ export default function AuthModal({
             </div>
 
             {/* Content */}
-            <div className="overflow-y-auto max-h-[calc(90vh-180px)] p-4 sm:p-8">
+            <div className="overflow-y-auto flex-1 min-h-0 p-4 sm:p-8">
               <AnimatePresence mode="wait">
                 {activeTab === 'signup' && (
                   <motion.div

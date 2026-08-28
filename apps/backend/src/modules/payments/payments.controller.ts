@@ -57,7 +57,7 @@ export class PaymentsController {
     @ApiResponse({ status: 200, description: 'Pending payments returned.' })
     @ApiResponse({ status: 401, description: 'Unauthorized.' })
     async getPending(
-        @CurrentUser() user: JwtPayload,
+        @CurrentUser() _user: JwtPayload,
         @Query('equb_id') equbId: string,
         @Query('round') round: string,
     ) {

@@ -52,12 +52,12 @@ class FileTicketDto {
     @ApiProperty({ example: 'CHAPA-abc123' })
     @IsString()
     @IsNotEmpty()
-    transaction_reference: string;
+    transaction_reference!: string;
 
     @ApiProperty({ example: 1500.00 })
     @IsNumber()
     @IsPositive()
-    reported_amount: number;
+    reported_amount!: number;
 
     @ApiPropertyOptional()
     @IsOptional()
@@ -68,12 +68,12 @@ class FileTicketDto {
 class FlagCrbDto {
     @ApiProperty()
     @IsUUID()
-    user_id: string;
+    user_id!: string;
 
     @ApiProperty({ example: 'Missed 3 consecutive payments without communication.' })
     @IsString()
     @IsNotEmpty()
-    reason: string;
+    reason!: string;
 }
 
 // ---------------------------------------------------------------------------

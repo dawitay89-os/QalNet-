@@ -47,7 +47,7 @@ const AnimatedCounter = ({ value, suffix }: { value: number; suffix: string }) =
 
   return (
     <div ref={ref}>
-      <div className="text-3xl sm:text-5xl font-black text-[#d4af37] drop-shadow-lg break-all">
+      <div className="text-3xl sm:text-4xl md:text-5xl font-black text-[#d4af37] drop-shadow-lg break-words">
         {displayValue.toLocaleString()}
         {suffix}
       </div>
@@ -88,10 +88,10 @@ export default function CountUpStats({ stats, title, description }: CountUpStats
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-black text-[#314fa0] mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#314fa0] mb-4">
             📊 {title}
           </h2>
-          <p className="text-xl text-[#5a5a5a]">{description}</p>
+          <p className="text-base sm:text-lg md:text-xl text-[#5a5a5a]">{description}</p>
         </motion.div>
 
         {/* Stats Grid */}

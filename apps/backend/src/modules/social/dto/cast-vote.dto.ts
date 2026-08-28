@@ -16,5 +16,5 @@ export class CastVoteDto {
     })
     @IsBoolean()
     @IsNotEmpty()
-    vote: boolean;
+    vote!: boolean;
 }

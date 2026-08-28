@@ -30,16 +30,16 @@ export enum WebhookStatus {
 export class WebhookDto {
     @ApiProperty({ enum: WebhookProcessor })
     @IsEnum(WebhookProcessor)
-    processor: WebhookProcessor;
+    processor!: WebhookProcessor;
 
     @ApiProperty({ description: 'Unique transaction reference from the processor' })
     @IsString()
     @IsNotEmpty()
-    tx_ref: string;
+    tx_ref!: string;
 
     @ApiProperty({ enum: WebhookStatus })
     @IsEnum(WebhookStatus)
-    status: WebhookStatus;
+    status!: WebhookStatus;
 
     @ApiPropertyOptional({ description: 'Amount confirmed by processor' })
     @IsOptional()
