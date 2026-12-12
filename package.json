@@ -28,7 +28,7 @@
     },
     "devDependencies": {
         "lightningcss-win32-x64-msvc": "^1.32.0",
-        "pm2": "^7.0.3",
+        "pm2": "^7.1.4",
         "prettier": "^3.3.3",
         "rimraf": "^5.0.10",
         "turbo": "^2.10.8",
