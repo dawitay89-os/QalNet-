@@ -172,6 +172,7 @@ export class AuthService {
                 last_name: dto.last_name,
                 fayda_id: dto.fayda_id,
                 fayda_id_hash: sha256Hex(dto.fayda_id),
+                fayda_id_encryption_key: secrets.PGCRYPTO_SYMMETRIC_KEY,
                 telegram_handle: dto.telegram_handle,
                 role,
             });

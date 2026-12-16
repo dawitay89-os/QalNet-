@@ -42,6 +42,7 @@ export interface CreateUserInput {
     first_name: string;
     last_name: string;
     fayda_id: string;
+    fayda_id_encryption_key: string;
     /**
      * SHA-256 of the plaintext Fayda ID. Stored in a dedicated column so
      * verify-fayda can detect duplicate registrations without needing to
@@ -210,7 +211,7 @@ export class AuthRepository {
             ${input.password_hash},
             ${input.first_name},
             ${input.last_name},
-            ${input.fayda_id},
+            pgp_sym_encrypt(${input.fayda_id}, ${input.fayda_id_encryption_key}),
             ${input.fayda_id_hash},
             ${input.telegram_handle ?? null},
             ${input.role ?? 'participant'}
