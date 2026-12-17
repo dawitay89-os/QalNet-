@@ -41,6 +41,7 @@
         "passport-jwt": "^4.0.1",
         "pg": "^8.11.5",
         "postgres": "^3.4.4",
+        "typeorm": "^0.3.20",
         "redlock": "^4.2.0",
         "reflect-metadata": "^0.2.1",
         "rxjs": "^7.8.1",

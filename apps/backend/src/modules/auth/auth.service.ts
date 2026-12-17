@@ -40,7 +40,7 @@ import { SmsService } from '../sms/sms.service';
 // ---------------------------------------------------------------------------
 // Argon2id parameters — from spec §1.3
 // ---------------------------------------------------------------------------
-const ARGON2_OPTIONS: argon2.Options & { raw: false } = {
+const ARGON2_OPTIONS: argon2.HashOptions & { raw: false } = {
     type: argon2.argon2id,
     memoryCost: 65536,  // 64 MB
     timeCost: 3,      // 3 iterations
@@ -167,7 +167,7 @@ export class AuthService {
             user = await this.authRepository.createUser({
                 phone: dto.phone,
                 email: dto.email,
-                password_hash: passwordHash,
+                password_hash: passwordHash.toString(),
                 first_name: dto.first_name,
                 last_name: dto.last_name,
                 fayda_id: dto.fayda_id,
@@ -373,7 +373,7 @@ export class AuthService {
         }
 
         const newHash = await argon2.hash(dto.new_password + secrets.ARGON2_PEPPER, ARGON2_OPTIONS);
-        await this.authRepository.updatePasswordHash(userId, newHash);
+        await this.authRepository.updatePasswordHash(userId, newHash.toString());
         await this.authRepository.deleteRefreshToken(userId); // force re-login
 
         this.logger.log(`Password changed: ${userId}`);
@@ -556,7 +556,7 @@ export class AuthService {
             ARGON2_OPTIONS,
         );
 
-        const updated = await this.authRepository.resetPinAndUnlockByPhone(phone, passwordHash);
+        const updated = await this.authRepository.resetPinAndUnlockByPhone(phone, passwordHash.toString());
         if (!updated) {
             throw new NotFoundException('Account not found.');
         }
@@ -764,7 +764,7 @@ export class AuthService {
             refresh_token + secrets.ARGON2_PEPPER,
             ARGON2_OPTIONS,
         );
-        await this.authRepository.upsertRefreshToken(user.id, refreshHash);
+        await this.authRepository.upsertRefreshToken(user.id, refreshHash.toString());
 
         return { access_token, refresh_token };
     }
