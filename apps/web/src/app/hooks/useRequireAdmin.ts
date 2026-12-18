@@ -1,28 +1,30 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/app/context/AuthContext';
 
 /**
  * Route guard for /admin/* pages.
  *
  * Authenticates against the real backend session (JWT from AuthContext).
- * When the current user is not an authenticated admin, redirects to /admin
- * (the admin login page). Returns `authorized` so callers can render a
- * loading placeholder while the redirect happens.
+ * When the current user is not an authenticated admin:
+ * - already on /admin (the login page): stay put so the login form remains reachable
+ * - anywhere else under /admin/*: redirect to home (/) — e.g. after sign-out.
+ * Returns `authorized` so callers can render a loading placeholder.
  */
 export function useRequireAdmin() {
   const { user, isLoading } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
 
   const authorized = !!user && user.role === 'admin';
 
   useEffect(() => {
     if (!isLoading && !authorized) {
-      router.replace('/admin');
+      router.replace(pathname === '/admin' ? '/admin' : '/');
     }
-  }, [isLoading, authorized, router]);
+  }, [isLoading, authorized, router, pathname]);
 
   return { authorized, isLoading };
 }

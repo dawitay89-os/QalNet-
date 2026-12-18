@@ -26,7 +26,7 @@
         "@nestjs/core": "^11.1.18",
         "@nestjs/jwt": "^11.0.0",
         "@nestjs/passport": "^11.0.5",
-        "@nestjs/platform-express": "^11.2.12",
+        "@nestjs/platform-express": "^11.2.14",
         "@nestjs/schedule": "^6.1.3",
         "@nestjs/swagger": "^11.4.6",
         "@qalnet/shared-types": "*",
@@ -41,10 +41,10 @@
         "passport-jwt": "^4.0.1",
         "pg": "^8.11.5",
         "postgres": "^3.4.4",
-        "typeorm": "^0.3.20",
         "redlock": "^4.2.0",
         "reflect-metadata": "^0.2.1",
         "rxjs": "^7.8.1",
+        "typeorm": "^0.3.20",
         "uuid": "^14.0.0"
     },
     "devDependencies": {
